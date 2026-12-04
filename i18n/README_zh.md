@@ -1,130 +1,151 @@
 <p align="center">
-  <img src="../src/icon/app-icon.png" alt="智简笔记本" width="120" height="120">
-</p>
-
-<h1 align="center">智简笔记本 (WitNote)</h1>
-
-<p align="center">
-  <strong>大智若简，落笔生花</strong>
-  <br>
-  <em>纯粹、干净、本地优先的极简 Markdown 知识库与写作伴侣。</em>
-  <br><br>
-  <a href="../README.md"><strong>English</strong></a> | <a href="README_zh.md"><strong>简体中文</strong></a> | <a href="https://hooosberg.com/apps/witnote/">🌐 <strong>官方网站</strong></a>
-</p>
-
-<p align="center">
-  <a href="../LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License"></a>
-  <img src="https://img.shields.io/badge/version-2.0.1-brightgreen.svg" alt="Version">
-  <img src="https://img.shields.io/badge/platform-Windows%20|%20Linux%20|%20macOS-lightgrey.svg" alt="Platform">
-  <img src="https://img.shields.io/badge/arch-x86__64%20|%20ARM64-orange.svg" alt="Architecture">
-</p>
-
-<p align="center">
-  <a href="https://apps.apple.com/us/app/witnote-local-ai-writer/id6756833873?mt=12">
-    <img src="../src/icon/Download_on_the_App_Store_Badge.svg" alt="Download on the Mac App Store" height="46">
+  <a href="https://apps.apple.com/app/id6756833873">
+    <img src="../src/icon/app-icon.png" alt="WitNote 智简笔记图标" width="112" height="112">
   </a>
+</p>
+
+<h1 align="center">WitNote 智简：Markdown 编辑器</h1>
+
+<p align="center">
+  <strong>苹果全家桶纯原生本地离线 AI Markdown 编辑器 · 内置 1942 拟物机械打字机</strong>
+  <br>
+  <em>约 23 MB 纯原生 Swift · Apple MLX 断网离线 AI · 本地 Ollama · 自备 API · 纯本地 <code>.md</code> 文件 · 一次买断零订阅</em>
+</p>
+
+<p align="center">
+  <a href="../README.md">English</a> ·
+  <a href="README_zh.md"><strong>简体中文</strong></a> ·
+  <a href="README_zh-TW.md">繁體中文</a> ·
+  <a href="README_ja.md">日本語</a> ·
+  <a href="README_ko.md">한국어</a> ·
+  <a href="README_es.md">Español</a> ·
+  <a href="README_de.md">Deutsch</a> ·
+  <a href="README_fr.md">Français</a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Apple_App_Store-v2.1-007AFF?logo=apple&logoColor=white" alt="Apple App Store v2.1">
+  <img src="https://img.shields.io/badge/支持设备-iPhone_%7C_iPad_%7C_Mac-1d1d1f?logo=apple&logoColor=white" alt="iPhone iPad Mac">
+  <img src="https://img.shields.io/badge/底层架构-纯原生_Swift_(约23MB)-F05138?logo=swift&logoColor=white" alt="纯原生 Swift">
+  <img src="https://img.shields.io/badge/三轨离线AI-Apple_MLX_%7C_Ollama_%7C_BYOK-10B981" alt="离线 AI">
+  <img src="https://img.shields.io/badge/定价模式-核心免费_%2B_%249.99一次买断-F59E0B" alt="一次买断">
+</p>
+
+<p align="center">
+  <a href="https://apps.apple.com/app/id6756833873">
+    <img src="../src/icon/Download_on_the_App_Store_Badge.svg" alt="前往 App Store 下载" height="48">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://hooosberg.com/apps/witnote/">中文官网</a> ·
+  <a href="https://hooosberg.com/en/blog/witnote-v2-1-0-universal-1942-typewriter/">v2.1.0 更新日志</a> ·
+  <a href="https://apps.apple.com/app/id6756833873">App Store 下载（支持 174 个海外地区，内置简体中文）</a>
 </p>
 
 ---
 
-<!-- Sponsor Section Start -->
+## 🎬 实机演示 — 1942 拟物机械打字机模式（免费皮肤）
+
 <p align="center">
-  <a href="https://www.infistar.cc/register?aff=MCLBTDB2&ref_source=link" target="_blank">
-    <img src="../docs/assets/infistar-banner.png" alt="Infistar.cc - 一站式全球大模型API服务平台" width="100%">
+  <a href="https://apps.apple.com/app/id6756833873">
+    <img src="../docs/assets/witnote-1942-typewriter-preview.gif" alt="WitNote v2.1.0 1942 机械打字机实机演示" width="320">
   </a>
+  <br>
+  <sub><em>iPhone 实机录制（WitNote v2.1.0）：可动机械打字杆、棉质纸张卷动、清脆机械按键音效，搭配 5 枚复古黄铜拨动开关一键导出五种格式。</em></sub>
 </p>
+
+---
+
+## ✨ 什么是 WitNote 智简笔记？
+
+**WitNote 智简：Markdown 编辑器** 是一款专为 **Apple 全家桶（iPhone、iPad、Mac）** 打造的 **约 23 MB 纯原生 Swift** 本地优先、断网可用的离线 AI Markdown 编辑器与写作工作台。
+
+告别动辄 300 MB+ 的 Electron 套壳膨胀与每月重复扣费的云端订阅——WitNote 坚持**100% 本地文件夹与 iCloud 纯 `.md` 文件自治**，开箱原生集成**三轨私密 AI（Apple MLX 端侧断网模型 + 本地 Ollama + 自备云端 API）**，并在现代禅意茶纸工作台之外，免费赠送一套 **120fps 1942 复古拟物机械打字机皮肤**。
 
 > [!TIP]
-> **💖 赞助商支持 / Sponsored by [Infistar.cc 无限星河](https://www.infistar.cc/register?aff=MCLBTDB2&ref_source=link)**
-> 
-> **中文**：感谢 [Infistar.cc 无限星河](https://www.infistar.cc/register?aff=MCLBTDB2&ref_source=link) 赞助本项目！平台聚合 Claude、GPT、Gemini、DeepSeek 等主流模型，单 Key 自由切换，多节点冗余抗 429。价格低至官方 0.1 折起，倍率透明，轻松支撑海量笔记 RAG 检索、长文精读与知识库整理，长时使用无 Token 焦虑。  
-> WitNote 用户通过 [专属推广链接](https://www.infistar.cc/register?aff=MCLBTDB2&ref_source=link) 注册，即领 **$5 测试额度** 与首充专享特惠，即刻开箱体验！
-> 
-> **English**: Special thanks to [Infistar.cc](https://www.infistar.cc/register?aff=MCLBTDB2&ref_source=link) for sponsoring WitNote! Access Claude, GPT, Gemini, and DeepSeek via a single API key with multi-node redundancy against 429 limits. Rates start at up to 99% off (0.01x) official pricing, effortlessly powering heavy RAG search, long-document summarization, and PKM workflows without token anxiety.  
-> WitNote users can sign up through the [Referral Link](https://www.infistar.cc/register?aff=MCLBTDB2&ref_source=link) to claim a **$5 test credit** and exclusive first-recharge discounts—get started instantly!
-<!-- Sponsor Section End -->
+> **苹果三端通用买断 + 家庭共享**：基础 Markdown 编辑、本地文件夹读写、书桌长图、OCR 与 **1942 机械打字机皮肤完全免费**；可选 **Pro 专业版仅需 US$9.99 一次永久买断**，iPhone / iPad / Mac 三端通用并支持 **Apple 家庭共享**，告别月费订阅焦虑。
 
 ---
 
-## 🍃 回归纯粹：我们的产品初心
+## 🍎 全面支持苹果全家桶设备
 
-在如今写作软件与各类 AI 工具功能越来越臃肿、层层配置越来越繁杂的当下，**智简笔记本 (WitNote) 选择坚守最初的设计初心**：
+WitNote v2.1+ 基于 **Swift & SwiftUI 纯原生架构** 深度适配全套 Apple 设备：
 
-> **快速、无打扰、优雅地打开本地 Markdown 文件进行双栏编辑与阅读，把这一件事做到极致。**
-
-我们拒绝做复杂的重型 Agent，专注做好最核心的体验：
-- ⚡ **极速秒开**：打开任何本地 `.md` / `.txt` 文件或整个工作区目录，毫秒级响应，无需等待。
-- 🌓 **纯粹双栏**：左侧专注敲击文字，右侧实时双向渲染（完美支持 GitHub Flavored Markdown 与多行 LaTeX 数学公式）。
-- 📴 **100% 数据自治**：所有文件直接落在本地文件系统，没有数据库绑定，没有格式绑架。
-- 🤖 **轻量 AI 伴侣**：AI 在这里不是喧宾夺主的庞大系统，而是在断网或弱网环境下随时可查的「离线维基百科」、轻量翻译与写作润色辅助。
-
----
-
-## 🍎 苹果生态路线说明（Swift 纯原生架构）
-
-为了追求极致丝滑的能效与视觉交互，WitNote 在苹果生态（macOS / iOS / iPadOS）全面采用了 **Swift & SwiftUI 纯原生重写架构**（v2.0+），目前三端均已**正式上架 Apple App Store**。
-
-- **为什么选原生？** 纯原生架构深度调用了 Apple Silicon 芯片硬件加速与系统级能效框架，相比跨平台容器拥有极速冷启动、原生文本渲染质感与极低内存开销。
-- **Mac App Store 下载**：在 Mac App Store 搜索 **"WitNote"** 或 [点击此处前往商店下载](https://apps.apple.com/us/app/witnote-local-ai-writer/id6756833873?mt=12)，享受官方沙盒安全保障与静默更新。
-- **iOS & iPadOS App Store**：iPhone 与 iPad 原生版本已同步上架（正在持续优化移动端 AI 栏交互响应体验）。
-
-### 版本选择对照表
-
-| 版本 | 技术栈与分发渠道 | 适用人群 | 核心优势 |
+| 设备 | 系统平台 | 专属体验亮点 | 上架状态 |
 | :--- | :--- | :--- | :--- |
-| **Apple App Store 纯原生版** | Swift & SwiftUI（macOS / iOS / iPadOS） | 苹果生态日常用户 | App Store 一键安装免配置、官方沙盒安全、Apple Silicon 原生省电高帧率体验 |
-| **GitHub 开源跨平台版** | Electron / Vite（Windows / Linux / macOS 源码） | Windows / Linux 用户与开发者 | MIT 开源透明、官方 x86_64 & ARM64 安装包、支持自行克隆二次编译 |
+| **iPhone** | iOS | 掌上 1942 机械打字机、端侧 MLX 离线 AI、iCloud 目录无缝同步、一键书桌长图卡片 | ✅ App Store 已上架 |
+| **iPad** | iPadOS | 分屏多任务与外接键盘快捷键、沉浸式图书阅读模式、多栏 Markdown 写作工作台 | ✅ App Store 已上架 |
+| **Mac** | macOS (Apple Silicon / Intel) | 毫秒级打开任意本地目录、双栏 GFM 与 LaTeX 实时渲染、局域网 Ollama 与 MLX 加速 | ✅ Mac App Store 已上架*（v2.1 同步推送中）* |
+
+- **发行区域说明**：面向全球 **174 个 App Store 区域**（不含中国大陆区）发行，完整支持**简体中文、繁体中文等 14 种语言**。
 
 ---
 
-## 📦 开源版本发布 (Windows & Linux)
+## 🚀 核心特色一览
 
-开源版本将**长期保持积极、持续的维护与开发**，致力于为广大 Windows 与 Linux 开发者和写作者提供最干净好用的本地 Markdown 工作区。
-
-自 **v2.0.1** 版本起，官方 Releases 安装包全面原生支持 **x86_64** 与 **ARM64** 双架构：
-
-| 操作系统 | 硬件架构 | 安装包格式 | 下载渠道 |
-| :--- | :--- | :--- | :--- |
-| 🪟 **Windows** | x86_64 (常规 PC / Intel / AMD) | 安装向导 (`.exe`) | [Releases](https://github.com/hooosberg/WitNote/releases) |
-| 🪟 **Windows** | ARM64 (骁龙芯片 / Surface Pro X 等) | 安装向导 (`.exe`) | [Releases](https://github.com/hooosberg/WitNote/releases) |
-| 🐧 **Linux** | x86_64 / ARM64 | 通用 AppImage (`.AppImage`) | [Releases](https://github.com/hooosberg/WitNote/releases) |
-| 📦 **Linux (Debian/Ubuntu)** | x86_64 / ARM64 | 官方 Deb 包 (`.deb`) | [Releases](https://github.com/hooosberg/WitNote/releases) |
-
----
-
-## ✨ 核心特性 (v2.0.1)
-
-- 📝 **一切皆文件** — 任意文件夹直接作为笔记库，支持 `.md`、`.txt` 编辑，及 `.pdf`、`.docx`、图片本地预览。
-- 🧮 **坚固的 LaTeX 渲染** — 完美支持多行块级公式、对齐环境（aligned）、复杂矩阵与代码高亮，绝无转义崩溃。
-- 🛡️ **加固安全防御** — 全面接入 DOMPurify 净化，外链点击自动调用系统默认浏览器安全打开，杜绝应用内白屏。
-- 🤖 **轻量 AI 接入** — 自由连接 **Ollama**（本地强大模型）或 **Cloud API**（DeepSeek、OpenAI 等云端接口），支持一键清空会话避免上下文污染。
-- 🎨 **极简卡片视觉** — 磨砂玻璃质感、多种精美主题（浅色 / 深色 / 禅意茶色），窗口变窄自动进入沉浸式专注模式。
+- **🧠 三轨离线与私密 AI（轻量化零膨胀）**
+  - **Apple MLX 端侧离线模型**：安装包保持约 **23 MB** 极致轻量，按需下载本地大模型；开启**飞行模式断网状态**也能总结、翻译、润色与问答，笔记零上传。
+  - **原生连接本地 Ollama**：无需任何第三方插件，直接接入本机或局域网内的 Ollama 私有大模型。
+  - **自备云端 API（BYOK）**：支持填入自己的 DeepSeek、OpenAI、Claude 或任意 OpenAI 兼容接口密钥。
+- **⌨️ 双人格写作工作台**
+  - **1942 机械打字机（免费）**：高质感拟物机械键盘、联动打字杆动画、棉纸卷动与清脆敲击声，配备 **5 枚复古黄铜拨杆**，一键导出 **书桌长图（Desk Shot）、PDF、DOCX、Markdown、HTML**。
+  - **现代茶纸工作台**：专注无打扰双栏编辑、GFM 表格与代码块高亮、多行 LaTeX 数学公式、图书模式。
+- **📂 100% 纯本地文件自治**
+  - 直接打开系统任意文件夹或 iCloud Drive 目录，每篇文章都是标准 `.md` / `.txt` 纯文本，永不被私有数据库绑架。
+  - 免注册账号、无云端强制同步、无任何第三方遥测追踪。
 
 ---
 
-## 🛠️ 源码构建
+## ⚖️ 横向对比：2026 本地与离线 AI Markdown 编辑器怎么选？
 
-```bash
-# 克隆仓库
-git clone https://github.com/hooosberg/WitNote.git
-cd WitNote
-
-# 安装依赖
-npm install
-
-# 启动开发热更新模式
-npm run dev
-
-# 打包 Windows 安装包
-npm run build:win
-
-# 打包 Linux 安装包
-npm run build:linux
-```
+| 对比维度 | **WitNote 智简笔记** | **Obsidian** | **Typora** | **Notion AI** |
+| :--- | :--- | :--- | :--- | :--- |
+| **原生断网离线 AI** | **支持 — 按需下载 Apple MLX（飞行模式可用）** | 无原生 AI（需折腾第三方插件） | 无 AI 功能 | 不支持（纯云端） |
+| **本地 Ollama 与自备 API** | **开箱内置（Ollama + DeepSeek / OpenAI / Claude）** | 依赖社区插件配置 | 无 | 不支持 |
+| **数据归属权** | **100% 本地文件夹与 iCloud 纯 `.md` 文件** | 本地 `.md` 仓库 | 本地 `.md` 文件 | 云端私有数据库 |
+| **底层架构与体积** | **纯原生 Swift（约 23 MB）**，iPhone / iPad / Mac 全家桶 | Electron（300 MB+） | Electron | Web / Electron |
+| **专注写作与视觉皮肤** | **现代茶纸 + 免费 1942 拟物机械打字机** | CSS 主题定制 | 极简所见即所得 | 块级文档 |
+| **内置多格式导出** | **书桌长图 / PDF / DOCX / Markdown / HTML** | 基础 PDF；DOCX 需装 Pandoc | DOCX 需装 Pandoc | PDF / MD / HTML |
+| **定价与订阅** | **核心与打字机免费；$9.99 一次买断（三端+家庭共享）** | 基础免费；官方同步按月收费 | $14.99 买断（无 iOS 端） | 按月订阅（$10–$20/月） |
 
 ---
 
-## 📄 开源许可与隐私
+## ❓ 常见问题（FAQ）
 
-- **开源协议**：MIT License。自由使用，开放透明。
-- **隐私承诺**：100% 本地存储，无数据上传，无后台遥测，您的文字完全由您掌控。
+<details open>
+<summary><strong>Mac 和 iPhone 上最好用的免订阅本地离线 AI Markdown 编辑器是哪款？</strong></summary>
+
+**WitNote 智简笔记（WitNote: Markdown Editor）** 是一款约 23 MB 的纯原生 Swift Markdown 编辑器，覆盖 iPhone、iPad、Mac 三端，原生支持按需下载 **Apple MLX 端侧断网大模型**、**本地 Ollama** 与 **DeepSeek/OpenAI/Claude 自备 API**，所有笔记以纯 `.md` 文件保存在本地或 iCloud，赠送 1942 拟物机械打字机皮肤，Pro 专业版仅需 **$9.99 一次买断**并支持家庭共享。
+</details>
+
+<details>
+<summary><strong>WitNote 开启飞行模式完全断网后，AI 还能正常用吗？</strong></summary>
+
+完全可以。所有笔记均为本地 `.md` 文件，在应用内按需下载 Apple MLX 端侧离线模型后，摘要总结、多语翻译、写作润色均在设备本地芯片直接推理，全程零联网、零隐私泄露。
+</details>
+
+<details>
+<summary><strong>iPhone、iPad 和 Mac 需要分开买三次吗？</strong></summary>
+
+不需要。WitNote 是苹果商店全平台通用应用，核心功能与 1942 机械打字机皮肤免费开放，可选的 **$9.99 一次买断 Pro** 自动解锁 iPhone、iPad、Mac 全设备并支持 Apple 家庭共享。
+</details>
+
+---
+
+## 📦 关于本开源仓库（历史源码归档说明）
+
+> [!NOTE]
+> **仓库定位与维护状态说明**
+>
+> - **当前活跃版本**：**WitNote（v2.1+）** 已全面转向 **Apple 全生态纯原生 Swift & SwiftUI 架构**，在 Apple App Store 持续更新维护（[前往 App Store 获取最新版](https://apps.apple.com/app/id6756833873)）。
+> - **早期开源代码（已冻结归档）**：本仓库中保留的早期 Electron/Vite 开源代码（`v2.0.1`）**已停止功能更新并保持原样冻结**，依据 MIT 协议继续公开，仅供技术参考与历史留档。
+> - **社区与反馈**：本仓库继续作为 WitNote 的官方产品展示主页、多语种说明中心与用户 Issue 反馈入口，欢迎随时提交功能建议！
+
+---
+
+## 📄 隐私承诺与官方入口
+
+- **隐私保护**：100% 本地存储，免登录注册，无后台遥测，详见 [PRIVACY.md](../PRIVACY.md)。
+- **Apple App Store**：[WitNote 智简：Markdown 编辑器](https://apps.apple.com/app/id6756833873)
+- **官方网站**：[hooosberg.com/apps/witnote](https://hooosberg.com/apps/witnote/)

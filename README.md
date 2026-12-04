@@ -1,130 +1,172 @@
 <p align="center">
-  <img src="src/icon/app-icon.png" alt="WitNote" width="120" height="120">
-</p>
-
-<h1 align="center">WitNote</h1>
-
-<p align="center">
-  <strong>Smart Core, Simple Form</strong>
-  <br>
-  <em>A clean, lightweight, and local-first Markdown companion.</em>
-  <br><br>
-  <a href="README.md"><strong>English</strong></a> | <a href="i18n/README_zh.md"><strong>简体中文</strong></a> | <a href="https://hooosberg.com/apps/witnote/">🌐 <strong>Official Website</strong></a>
-</p>
-
-<p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License"></a>
-  <img src="https://img.shields.io/badge/version-2.0.1-brightgreen.svg" alt="Version">
-  <img src="https://img.shields.io/badge/platform-Windows%20|%20Linux%20|%20macOS-lightgrey.svg" alt="Platform">
-  <img src="https://img.shields.io/badge/arch-x86__64%20|%20ARM64-orange.svg" alt="Architecture">
-</p>
-
-<p align="center">
-  <a href="https://apps.apple.com/us/app/witnote-local-ai-writer/id6756833873?mt=12">
-    <img src="src/icon/Download_on_the_App_Store_Badge.svg" alt="Download on the Mac App Store" height="46">
+  <a href="https://apps.apple.com/app/id6756833873">
+    <img src="src/icon/app-icon.png" alt="WitNote App Icon" width="112" height="112">
   </a>
+</p>
+
+<h1 align="center">WitNote: Markdown Editor</h1>
+
+<p align="center">
+  <strong>Local-First, Offline AI Markdown Editor &amp; 1942 Mechanical Typewriter for Apple Devices</strong>
+  <br>
+  <em>~23 MB Pure Native Swift · Apple MLX Offline AI · Local Ollama · BYOK Cloud API · Plain <code>.md</code> Files · Zero Subscriptions</em>
+</p>
+
+<p align="center">
+  <a href="README.md"><strong>English</strong></a> ·
+  <a href="i18n/README_zh.md">简体中文</a> ·
+  <a href="i18n/README_zh-TW.md">繁體中文</a> ·
+  <a href="i18n/README_ja.md">日本語</a> ·
+  <a href="i18n/README_ko.md">한국어</a> ·
+  <a href="i18n/README_es.md">Español</a> ·
+  <a href="i18n/README_de.md">Deutsch</a> ·
+  <a href="i18n/README_fr.md">Français</a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Apple_App_Store-v2.1-007AFF?logo=apple&logoColor=white" alt="Apple App Store v2.1">
+  <img src="https://img.shields.io/badge/Devices-iPhone_%7C_iPad_%7C_Mac-1d1d1f?logo=apple&logoColor=white" alt="iPhone iPad Mac">
+  <img src="https://img.shields.io/badge/Architecture-Pure_Native_Swift_(~23MB)-F05138?logo=swift&logoColor=white" alt="Native Swift 23MB">
+  <img src="https://img.shields.io/badge/Offline_AI-Apple_MLX_%7C_Ollama_%7C_BYOK-10B981" alt="Offline AI">
+  <img src="https://img.shields.io/badge/Pricing-Free_%2B_%249.99_One--Time-F59E0B" alt="One-Time Purchase">
+</p>
+
+<p align="center">
+  <a href="https://apps.apple.com/app/id6756833873">
+    <img src="src/icon/Download_on_the_App_Store_Badge.svg" alt="Download on the App Store" height="48">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://hooosberg.com/en/apps/witnote/">Official Website</a> ·
+  <a href="https://hooosberg.com/en/blog/witnote-v2-1-0-universal-1942-typewriter/">v2.1.0 Release Story</a> ·
+  <a href="https://apps.apple.com/app/id6756833873">App Store (iPhone · iPad · Mac)</a>
 </p>
 
 ---
 
-<!-- Sponsor Section Start -->
+## 🎬 Live Demo — 1942 Mechanical Typewriter Mode (Free Skin)
+
 <p align="center">
-  <a href="https://www.infistar.cc/register?aff=MCLBTDB2&ref_source=link" target="_blank">
-    <img src="docs/assets/infistar-banner.png" alt="Infistar.cc - 一站式全球大模型API服务平台" width="100%">
+  <a href="https://apps.apple.com/app/id6756833873">
+    <img src="docs/assets/witnote-1942-typewriter-preview.gif" alt="WitNote v2.1.0 1942 Mechanical Typewriter Demo on iPhone" width="320">
   </a>
+  <br>
+  <sub><em>Recorded on real iPhone hardware (WitNote v2.1.0). Moving mechanical typebars, rolling cotton paper, crisp keystroke audio, and 5 retro brass toggle switches for instant export.</em></sub>
 </p>
+
+---
+
+## ✨ What is WitNote?
+
+**WitNote: Markdown Editor** is a **~23 MB pure native Swift** local-first Markdown editor and offline AI writing studio built for the **entire Apple ecosystem (iPhone, iPad, and Mac)**.
+
+Unlike bloated 300 MB+ Electron apps or subscription-locked cloud note tools, WitNote keeps your documents as **100% plain local `.md` files** in your own folders or iCloud Drive, brings **3-track private AI (Apple MLX on-device offline models + local Ollama + BYOK cloud APIs)** out of the box, and pairs a calm modern Tea-Paper workspace with a **free 1942 skeuomorphic mechanical typewriter mode**.
 
 > [!TIP]
-> **💖 Sponsored by [Infistar.cc](https://www.infistar.cc/register?aff=MCLBTDB2&ref_source=link) (无限星河)**
-> 
-> **English**: Special thanks to [Infistar.cc](https://www.infistar.cc/register?aff=MCLBTDB2&ref_source=link) for sponsoring WitNote! Access Claude, GPT, Gemini, and DeepSeek via a single API key with multi-node redundancy against 429 limits. Rates start at up to 99% off (0.01x) official pricing, effortlessly powering heavy RAG search, long-document summarization, and PKM workflows without token anxiety.  
-> WitNote users can sign up through the [Referral Link](https://www.infistar.cc/register?aff=MCLBTDB2&ref_source=link) to claim a **$5 test credit** and exclusive first-recharge discounts—get started instantly!
-> 
-> **中文**：感谢 [Infistar.cc 无限星河](https://www.infistar.cc/register?aff=MCLBTDB2&ref_source=link) 赞助本项目！平台聚合 Claude、GPT、Gemini、DeepSeek 等主流模型，单 Key 自由切换，多节点冗余抗 429。价格低至官方 0.1 折起，倍率透明，轻松支撑海量笔记 RAG 检索、长文精读与知识库整理，长时使用无 Token 焦虑。  
-> WitNote 用户通过 [专属推广链接](https://www.infistar.cc/register?aff=MCLBTDB2&ref_source=link) 注册，即领 **$5 测试额度** 与首充专享特惠，即刻开箱体验！
-<!-- Sponsor Section End -->
+> **Universal Apple Purchase & Family Sharing**: Core Markdown editing, local folders, Desk Shot, OCR, and the **1942 Mechanical Typewriter skin** are **free**. Optional **Pro is a one-time $9.99 lifetime unlock** shared across iPhone, iPad, and Mac with **Apple Family Sharing** — zero monthly subscriptions.
 
 ---
 
-## 🍃 Returning to Simplicity: Our Philosophy
+## 🍎 Supported Apple Devices & Ecosystem
 
-In an era where writing software and AI tools are becoming increasingly complex, heavy, and bloated with endless configurations, **WitNote stays true to its original purpose**:
+WitNote v2.1+ is engineered natively in **Swift & SwiftUI** for every Apple screen you write on:
 
-> **Fast, distraction-free, and elegant Markdown dual-pane editing.**
-
-We focus on doing the core essentials to perfection:
-- ⚡ **Instant Open**: Open any local `.md` / `.txt` file or vault instantly without waiting.
-- 🌓 **Pure Dual-Pane**: Write on the left, live-render on the right (with full GFM & LaTeX math support).
-- 📴 **Offline First**: All files remain 100% on your local disk.
-- 🤖 **Lightweight AI Companion**: AI is not a complicated, intrusive agent here—it functions simply as an offline encyclopedia, translator, and writing assistant.
-
----
-
-## 🍎 Apple Ecosystem (Native Swift Architecture)
-
-For macOS, iOS, and iPadOS, WitNote has transitioned to a **100% pure native architecture written in Swift & SwiftUI** (v2.0+). All three Apple platforms are now **live on the Apple App Store**.
-
-- **Why Native?** Native Apple architecture deeply integrates with Apple Silicon hardware and Apple system energy-efficiency frameworks, offering instantaneous startup, buttery-smooth scrolling, and zero runtime container overhead.
-- **Mac App Store**: Search **"WitNote"** on the App Store or [Click Here to Download](https://apps.apple.com/us/app/witnote-local-ai-writer/id6756833873?mt=12) to enjoy official sandbox protection and silent updates.
-- **iOS & iPadOS App Store**: Available natively on iPhone and iPad alongside macOS (active stability improvements for AI panel responsiveness are in progress).
-
-### Edition Comparison
-
-| Edition | Stack & Distribution | Best For | Key Advantage |
+| Device | Platform | Highlights | Availability |
 | :--- | :--- | :--- | :--- |
-| **Apple App Store Native Edition** | Swift & SwiftUI (macOS / iOS / iPadOS) | Apple ecosystem users | One-click install, sandboxed security, Apple Silicon native performance & iCloud/system integration |
-| **Open-Source Cross-Platform Edition** | Electron / Vite (Windows / Linux / macOS source) | Windows / Linux users & developers | MIT licensed, full source visibility, x86_64 & ARM64 installers or local build |
+| **iPhone** | iOS | Pocket 1942 typewriter, on-device MLX offline AI, iCloud folder sync, instant Desk Shot cards | ✅ Live on App Store |
+| **iPad** | iPadOS | Split-screen & external keyboard shortcuts, Book Mode reading, multi-pane Markdown studio | ✅ Live on App Store |
+| **Mac** | macOS (Apple Silicon & Intel) | Instant local folder vault, dual-pane live GFM + LaTeX, local Ollama LAN & MLX acceleration | ✅ Live on Mac App Store *(v2.1 update rolling out)* |
+
+- **174 App Store Regions**: Available globally across 174 App Store storefronts (excluding Mainland China) with full localization across **14 languages** (including English, Simplified/Traditional Chinese, Japanese, Korean, German, French, Spanish, and more).
+- **One Universal App**: Buy Pro once ($9.99) — unlock across your iPhone, iPad, Mac, and up to 6 Family Sharing members.
 
 ---
 
-## 📦 Open Source Releases (Windows & Linux)
+## 🚀 Core Highlights
 
-The open-source edition will **continue active, long-term development**, dedicated to providing the cleanest cross-platform Markdown workspace for Windows and Linux users.
-
-From **v2.0.1** onward, official binary packages natively support both **x86_64** and **ARM64** architectures:
-
-| Platform | Architecture | Package Format | Download |
-| :--- | :--- | :--- | :--- |
-| 🪟 **Windows** | x86_64 (Intel/AMD) | Setup Installer (`.exe`) | [Releases](https://github.com/hooosberg/WitNote/releases) |
-| 🪟 **Windows** | ARM64 (Snapdragon/Surface) | Setup Installer (`.exe`) | [Releases](https://github.com/hooosberg/WitNote/releases) |
-| 🐧 **Linux** | x86_64 / ARM64 | Universal AppImage (`.AppImage`) | [Releases](https://github.com/hooosberg/WitNote/releases) |
-| 📦 **Linux (Debian/Ubuntu)** | x86_64 / ARM64 | Debian Package (`.deb`) | [Releases](https://github.com/hooosberg/WitNote/releases) |
-
----
-
-## ✨ Key Features (v2.0.1)
-
-- 📝 **Pure Markdown & File Vault** — Open any folder directly as a workspace. No databases, no proprietary lock-in. Everything is a file.
-- 🧮 **Flawless LaTeX & Code Blocks** — Robust math rendering for multi-line formulas, alignments, matrices, and code highlighting.
-- 🛡️ **Hardened Security** — Built-in DOMPurify sanitization; links open safely in your default browser.
-- 🤖 **Clean AI Integration** — Connect effortlessly with **Ollama** (local powerful models) or **Cloud API** (DeepSeek, OpenAI, etc.) with quick one-click context clearing.
-- 🎨 **Minimalist Card UI** — Clean frosted glass aesthetic, custom themes (Light / Dark / Tea), and focus mode.
+- **🧠 3-Track Offline & Private AI (Zero Bloat)**
+  - **On-Device Offline AI (Apple MLX)**: Base app stays **~23 MB**; download compact local LLMs on demand and summarize, translate, polish, or query your notes in **Airplane Mode** with zero cloud calls.
+  - **Local Ollama Support**: Connect directly to your local or LAN Ollama server out of the box—no third-party plugins required.
+  - **BYOK Cloud API**: Plug in your own OpenAI, Claude, DeepSeek, or any OpenAI-compatible API key when you want frontier models.
+- **⌨️ Dual-Personality Writing Studio**
+  - **1942 Mechanical Typewriter (Free)**: Skeuomorphic tactile keyboard, animated mechanical typebars, rolling cotton paper, authentic typewriter audio, and **5 retro brass toggle switches** to export straight to **Desk Shot, PDF, DOCX, Markdown, or HTML**.
+  - **Modern Tea-Paper Studio**: Distraction-free dual-pane Markdown editor with live GFM preview, multi-line LaTeX math, code highlighting, and Book Mode.
+- **📂 100% Plain Local Files — Zero Lock-In**
+  - Open any local folder or iCloud Drive directory directly. Every note remains a standard `.md` or `.txt` file you own forever.
+  - No forced account sign-up, no proprietary cloud database, zero third-party telemetry or tracking.
 
 ---
 
-## 🛠️ Build from Source
+## ⚖️ How WitNote Compares (2026)
+
+| Feature | **WitNote** | **Obsidian** | **Typora** | **Notion AI** |
+| :--- | :--- | :--- | :--- | :--- |
+| **Native Offline On-Device AI** | **Yes — on-demand Apple MLX (works in Airplane Mode)** | No native AI (requires 3rd-party plugins) | No | No (cloud-only) |
+| **Local Ollama & BYOK API** | **Built-in (Ollama + OpenAI / Claude / DeepSeek)** | Via community plugins | No | No |
+| **Data Ownership** | **100% local folders & iCloud plain `.md` files** | 100% local `.md` vault | 100% local `.md` | Proprietary cloud database |
+| **Architecture & App Size** | **Pure Native Swift (~23 MB)** on iPhone / iPad / Mac | Electron (~300+ MB) | Electron | Web / Electron |
+| **Writing Experience** | **Modern Tea-Paper + Free 1942 Mechanical Typewriter** | Custom CSS themes | Clean WYSIWYG | Block editor |
+| **Built-In Export** | **Desk Shot (long image), PDF, DOCX, Markdown, HTML** | Basic PDF; DOCX needs Pandoc | Needs Pandoc for DOCX | PDF / MD / HTML |
+| **Pricing Model** | **Free core + typewriter; $9.99 one-time Pro (Family Sharing)** | Free core; paid monthly Sync/Publish | $14.99 one-time (desktop only, no iOS) | Monthly subscription ($10–$20/mo) |
+
+---
+
+## ❓ Frequently Asked Questions (FAQ)
+
+<details open>
+<summary><strong>What is the best offline AI Markdown editor for Mac, iPad, and iPhone without a subscription?</strong></summary>
+
+**WitNote: Markdown Editor** is a ~23 MB pure native Swift Markdown editor for iPhone, iPad, and Mac that runs on-demand **Apple MLX** offline AI models directly on-device (alongside built-in **Ollama** and **BYOK cloud API** support), stores plain `.md` files locally or in iCloud Drive, includes a free **1942 mechanical typewriter** mode, and offers a **$9.99 one-time lifetime Pro unlock** with Apple Family Sharing.
+</details>
+
+<details>
+<summary><strong>Does WitNote work 100% offline in Airplane Mode?</strong></summary>
+
+Yes. All documents live as standard local `.md` files on your device or iCloud Drive, and once you download an on-demand Apple MLX model inside the app, AI summarization, translation, and writing assistance work completely offline with zero network calls.
+</details>
+
+<details>
+<summary><strong>Can I connect my local Ollama server or DeepSeek / OpenAI / Claude API keys?</strong></summary>
+
+Yes. WitNote supports all three tracks natively without third-party plugins: on-device Apple MLX offline models, local/LAN Ollama instances, and custom OpenAI-compatible cloud API keys.
+</details>
+
+<details>
+<summary><strong>Do I need to pay separately for iPhone, iPad, and Mac?</strong></summary>
+
+No. WitNote is a Universal Apple App Store app. Core Markdown editing and the 1942 typewriter skin are free, and a single optional **$9.99 one-time Pro purchase** unlocks archival watermark-free publishing and full-format export across your iPhone, iPad, Mac, and Apple Family Sharing group.
+</details>
+
+---
+
+## 📦 About This Repository (Legacy Open-Source Codebase Notice)
+
+> [!NOTE]
+> **Repository Role & Maintenance Status**
+>
+> - **Active Product**: Active development of **WitNote (v2.1+)** has moved exclusively to the **pure native Swift & SwiftUI Apple App Store edition** for **iPhone, iPad, and Mac** ([Download on the App Store](https://apps.apple.com/app/id6756833873)).
+> - **Legacy Open-Source Code (Frozen / Archived)**: The legacy Electron/Vite source code preserved in this repository (`v2.0.1`) is **maintenance-frozen and no longer actively updated**—it remains publicly accessible under the MIT License strictly for historical reference, study, or community self-building.
+> - **Issues & Feedback**: This repository remains open as WitNote's official showcase, changelog hub, and community feedback channel. Feel free to open an Issue for feature requests or bug reports!
+
+<details>
+<summary>🛠️ Legacy Electron Source (v2.0.1, Frozen) — Local Build Reference</summary>
 
 ```bash
-# Clone repository
 git clone https://github.com/hooosberg/WitNote.git
 cd WitNote
-
-# Install dependencies
 npm install
-
-# Start development mode
 npm run dev
-
-# Package for Windows
-npm run build:win
-
-# Package for Linux
-npm run build:linux
 ```
+
+*Legacy source code is provided as-is under the MIT License without active maintenance or pre-built binaries.*
+</details>
 
 ---
 
-## 📄 License & Privacy
+## 📄 Privacy & Links
 
-- **License**: MIT License. Open source and free.
-- **Privacy**: 100% local storage. We never collect or upload your notes or private keys.
+- **Privacy Promise**: 100% local-first storage. No account required, no cloud tracking, no third-party telemetry. See [PRIVACY.md](PRIVACY.md).
+- **App Store**: [WitNote: Markdown Editor (iPhone · iPad · Mac)](https://apps.apple.com/app/id6756833873)
+- **Official Website**: [hooosberg.com/en/apps/witnote](https://hooosberg.com/en/apps/witnote/)
+- **Release Notes & Architecture**: [WitNote v2.1.0 — Universal 1942 Typewriter & Local AI](https://hooosberg.com/en/blog/witnote-v2-1-0-universal-1942-typewriter/)
