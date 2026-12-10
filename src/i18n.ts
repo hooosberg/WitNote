@@ -15,6 +15,7 @@ import fr from './locales/fr.json';
 import de from './locales/de.json';
 import es from './locales/es.json';
 import zhTW from './locales/zh-TW.json';
+import ar from './locales/ar.json';
 
 // 语言资源
 const resources = {
@@ -25,10 +26,11 @@ const resources = {
     fr: { translation: fr },
     de: { translation: de },
     es: { translation: es },
-    'zh-TW': { translation: zhTW }
+    'zh-TW': { translation: zhTW },
+    ar: { translation: ar }
 };
 
-export type LanguageCode = 'en' | 'zh' | 'ja' | 'ko' | 'fr' | 'de' | 'es' | 'zh-TW';
+export type LanguageCode = 'en' | 'zh' | 'ja' | 'ko' | 'fr' | 'de' | 'es' | 'zh-TW' | 'ar';
 
 i18n
     // 检测用户语言
@@ -39,7 +41,7 @@ i18n
     .init({
         resources,
         fallbackLng: 'en', // 默认语言为英文
-        supportedLngs: ['en', 'zh', 'ja', 'ko', 'fr', 'de', 'es', 'zh-TW'],
+        supportedLngs: ['en', 'zh', 'ja', 'ko', 'fr', 'de', 'es', 'zh-TW', 'ar'],
 
         // 智能检测配置
         load: 'currentOnly', // 支持 zh-TW
