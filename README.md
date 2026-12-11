@@ -9,7 +9,7 @@
 <p align="center">
   <strong>Local-First, Offline AI Markdown Editor &amp; 1942 Mechanical Typewriter for Apple Devices</strong>
   <br>
-  <em>~23 MB Pure Native Swift · Apple MLX Offline AI · Local Ollama · BYOK Cloud API · Plain <code>.md</code> Files · Zero Subscriptions</em>
+  <em>~23 MB Native Swift · Apple MLX Offline AI · Local Ollama · BYOK API · Plain <code>.md</code> Files · Free Core + $9.99 One-Time Pro</em>
 </p>
 
 <p align="center">
@@ -38,14 +38,14 @@
 </p>
 
 <p align="center">
-  <a href="https://hooosberg.com/en/apps/witnote/">Official Website</a> ·
+  <a href="https://hooosberg.com/en/apps/witnote/">Website &amp; Setup Guides</a> ·
   <a href="https://hooosberg.com/en/blog/witnote-v2-1-0-universal-1942-typewriter/">v2.1.0 Release Story</a> ·
-  <a href="https://apps.apple.com/app/id6756833873">App Store (iPhone · iPad · Mac)</a>
+  <a href="https://apps.apple.com/app/id6756833873">App Store (Free Core · $9.99 One-Time Pro)</a>
 </p>
 
 ---
 
-## 🎬 Live Demo — 1942 Mechanical Typewriter Mode (Free Skin)
+## Live Demo: 1942 Mechanical Typewriter Mode (Free Skin)
 
 <p align="center">
   <a href="https://apps.apple.com/app/id6756833873">
@@ -57,62 +57,62 @@
 
 ---
 
-## ✨ What is WitNote?
+## What is WitNote?
 
-**WitNote: Markdown Editor** is a **~23 MB pure native Swift** local-first Markdown editor and offline AI writing studio built for the **entire Apple ecosystem (iPhone, iPad, and Mac)**.
+**WitNote: Markdown Editor** is a **~23 MB native Swift** local-first Markdown editor and offline AI writing workspace built for **iPhone, iPad, and Mac**.
 
-Unlike bloated 300 MB+ Electron apps or subscription-locked cloud note tools, WitNote keeps your documents as **100% plain local `.md` files** in your own folders or iCloud Drive, brings **3-track private AI (Apple MLX on-device offline models + local Ollama + BYOK cloud APIs)** out of the box, and pairs a calm modern Tea-Paper workspace with a **free 1942 skeuomorphic mechanical typewriter mode**.
+Unlike 300 MB+ Electron apps or subscription-locked cloud note tools, WitNote keeps your documents as **100% plain local `.md` files** in your own folders or iCloud Drive, includes **3-track private AI (Apple MLX on-device offline models + local Ollama + BYOK cloud APIs)** out of the box, and pairs a modern Tea-Paper workspace with a **free 1942 skeuomorphic mechanical typewriter mode**.
 
 > [!TIP]
-> **Universal Apple Purchase & Family Sharing**: Core Markdown editing, local folders, Desk Shot, OCR, and the **1942 Mechanical Typewriter skin** are **free**. Optional **Pro is a one-time $9.99 lifetime unlock** shared across iPhone, iPad, and Mac with **Apple Family Sharing** — zero monthly subscriptions.
+> **Universal Apple Purchase & Family Sharing**: Core Markdown editing, local folders, Desk Shot, OCR, and the **1942 Mechanical Typewriter skin** are **free**. Optional **Pro is a one-time $9.99 lifetime unlock** shared across iPhone, iPad, and Mac with **Apple Family Sharing**, with zero monthly subscriptions.
 
 ---
 
-## 🍎 Supported Apple Devices & Ecosystem
+## Supported Apple Devices & Ecosystem
 
-WitNote v2.1+ is engineered natively in **Swift & SwiftUI** for every Apple screen you write on:
+WitNote v2.1+ is built natively in **Swift & SwiftUI** for every Apple screen you write on:
 
 | Device | Platform | Highlights | Availability |
 | :--- | :--- | :--- | :--- |
-| **iPhone** | iOS | Pocket 1942 typewriter, on-device MLX offline AI, iCloud folder sync, instant Desk Shot cards | ✅ Live on App Store |
-| **iPad** | iPadOS | Split-screen & external keyboard shortcuts, Book Mode reading, multi-pane Markdown studio | ✅ Live on App Store |
-| **Mac** | macOS (Apple Silicon & Intel) | Instant local folder vault, dual-pane live GFM + LaTeX, local Ollama LAN & MLX acceleration | ✅ Live on Mac App Store *(v2.1 update rolling out)* |
+| **iPhone** | iOS | Pocket 1942 typewriter, on-device MLX offline AI, iCloud folder sync, instant Desk Shot cards | Live on App Store |
+| **iPad** | iPadOS | Split-screen & external keyboard shortcuts, Book Mode reading, multi-pane Markdown workspace | Live on App Store |
+| **Mac** | macOS (Apple Silicon & Intel) | Local folder vault, dual-pane live GFM + LaTeX, local Ollama LAN & MLX acceleration | Live on Mac App Store *(v2.1 update rolling out)* |
 
 - **174 App Store Regions**: Available globally across 174 App Store storefronts (excluding Mainland China) with full localization across **14 languages** (including English, Simplified/Traditional Chinese, Japanese, Korean, German, French, Spanish, and more).
-- **One Universal App**: Buy Pro once ($9.99) — unlock across your iPhone, iPad, Mac, and up to 6 Family Sharing members.
+- **One Universal App**: Buy Pro once ($9.99) to unlock across your iPhone, iPad, Mac, and up to 6 Family Sharing members.
 
 ---
 
-## 🚀 Core Highlights
+## Core Highlights
 
-- **🧠 3-Track Offline & Private AI (Zero Bloat)**
+- **3-Track Offline & Private AI**
   - **On-Device Offline AI (Apple MLX)**: Base app stays **~23 MB**; download compact local LLMs on demand and summarize, translate, polish, or query your notes in **Airplane Mode** with zero cloud calls.
-  - **Local Ollama Support**: Connect directly to your local or LAN Ollama server out of the box—no third-party plugins required.
+  - **Local Ollama Support**: Connect directly to your local or LAN Ollama server out of the box without third-party plugins.
   - **BYOK Cloud API**: Plug in your own OpenAI, Claude, DeepSeek, or any OpenAI-compatible API key when you want frontier models.
-- **⌨️ Dual-Personality Writing Studio**
-  - **1942 Mechanical Typewriter (Free)**: Skeuomorphic tactile keyboard, animated mechanical typebars, rolling cotton paper, authentic typewriter audio, and **5 retro brass toggle switches** to export straight to **Desk Shot, PDF, DOCX, Markdown, or HTML**.
-  - **Modern Tea-Paper Studio**: Distraction-free dual-pane Markdown editor with live GFM preview, multi-line LaTeX math, code highlighting, and Book Mode.
-- **📂 100% Plain Local Files — Zero Lock-In**
+- **Dual-Personality Writing Workspace**
+  - **1942 Mechanical Typewriter (Free)**: Skeuomorphic tactile keyboard, animated mechanical typebars, rolling cotton paper, typewriter audio, and **5 retro brass toggle switches** to export straight to **Desk Shot, PDF, DOCX, Markdown, or HTML**.
+  - **Modern Tea-Paper Workspace**: Dual-pane Markdown editor with live GFM preview, multi-line LaTeX math, code highlighting, and Book Mode.
+- **100% Plain Local Files (Zero Lock-In)**
   - Open any local folder or iCloud Drive directory directly. Every note remains a standard `.md` or `.txt` file you own forever.
   - No forced account sign-up, no proprietary cloud database, zero third-party telemetry or tracking.
 
 ---
 
-## ⚖️ How WitNote Compares (2026)
+## How WitNote Compares (2026)
 
 | Feature | **WitNote** | **Obsidian** | **Typora** | **Notion AI** |
 | :--- | :--- | :--- | :--- | :--- |
-| **Native Offline On-Device AI** | **Yes — on-demand Apple MLX (works in Airplane Mode)** | No native AI (requires 3rd-party plugins) | No | No (cloud-only) |
+| **Native Offline On-Device AI** | **Yes, on-demand Apple MLX (works in Airplane Mode)** | No native AI (requires 3rd-party plugins) | No | No (cloud-only) |
 | **Local Ollama & BYOK API** | **Built-in (Ollama + OpenAI / Claude / DeepSeek)** | Via community plugins | No | No |
 | **Data Ownership** | **100% local folders & iCloud plain `.md` files** | 100% local `.md` vault | 100% local `.md` | Proprietary cloud database |
-| **Architecture & App Size** | **Pure Native Swift (~23 MB)** on iPhone / iPad / Mac | Electron (~300+ MB) | Electron | Web / Electron |
+| **Architecture & App Size** | **Native Swift (~23 MB)** on iPhone / iPad / Mac | Electron (~300+ MB) | Electron | Web / Electron |
 | **Writing Experience** | **Modern Tea-Paper + Free 1942 Mechanical Typewriter** | Custom CSS themes | Clean WYSIWYG | Block editor |
 | **Built-In Export** | **Desk Shot (long image), PDF, DOCX, Markdown, HTML** | Basic PDF; DOCX needs Pandoc | Needs Pandoc for DOCX | PDF / MD / HTML |
 | **Pricing Model** | **Free core + typewriter; $9.99 one-time Pro (Family Sharing)** | Free core; paid monthly Sync/Publish | $14.99 one-time (desktop only, no iOS) | Monthly subscription ($10–$20/mo) |
 
 ---
 
-## ❓ Frequently Asked Questions (FAQ)
+## Frequently Asked Questions (FAQ)
 
 <details open>
 <summary><strong>What is the best offline AI Markdown editor for Mac, iPad, and iPhone without a subscription?</strong></summary>
@@ -140,17 +140,17 @@ No. WitNote is a Universal Apple App Store app. Core Markdown editing and the 19
 
 ---
 
-## 📦 About This Repository (Legacy Open-Source Codebase Notice)
+## About This Repository (Legacy Open-Source Codebase Notice)
 
 > [!NOTE]
 > **Repository Role & Maintenance Status**
 >
-> - **Active Product**: Active development of **WitNote (v2.1+)** has moved exclusively to the **pure native Swift & SwiftUI Apple App Store edition** for **iPhone, iPad, and Mac** ([Download on the App Store](https://apps.apple.com/app/id6756833873)).
-> - **Legacy Open-Source Code (Frozen / Archived)**: The legacy Electron/Vite source code preserved in this repository (`v2.0.1`) is **maintenance-frozen and no longer actively updated**—it remains publicly accessible under the MIT License strictly for historical reference, study, or community self-building.
+> - **Active Product**: Active development of **WitNote (v2.1+)** has moved exclusively to the **native Swift & SwiftUI Apple App Store edition** for **iPhone, iPad, and Mac** ([Download on the App Store](https://apps.apple.com/app/id6756833873)).
+> - **Legacy Open-Source Code (Frozen / Archived)**: The legacy Electron/Vite source code preserved in this repository (`v2.0.1`) is **maintenance-frozen and no longer actively updated**; it remains publicly accessible under the MIT License strictly for historical reference, study, or community self-building.
 > - **Issues & Feedback**: This repository remains open as WitNote's official showcase, changelog hub, and community feedback channel. Feel free to open an Issue for feature requests or bug reports!
 
 <details>
-<summary>🛠️ Legacy Electron Source (v2.0.1, Frozen) — Local Build Reference</summary>
+<summary>Legacy Electron Source (v2.0.1, Frozen): Local Build Reference</summary>
 
 ```bash
 git clone https://github.com/hooosberg/WitNote.git
@@ -164,9 +164,10 @@ npm run dev
 
 ---
 
-## 📄 Privacy & Links
+## Privacy, Download & Related Tools
 
-- **Privacy Promise**: 100% local-first storage. No account required, no cloud tracking, no third-party telemetry. See [PRIVACY.md](PRIVACY.md).
-- **App Store**: [WitNote: Markdown Editor (iPhone · iPad · Mac)](https://apps.apple.com/app/id6756833873)
-- **Official Website**: [hooosberg.com/en/apps/witnote](https://hooosberg.com/en/apps/witnote/)
-- **Release Notes & Architecture**: [WitNote v2.1.0 — Universal 1942 Typewriter & Local AI](https://hooosberg.com/en/blog/witnote-v2-1-0-universal-1942-typewriter/)
+- **App Store (iPhone, iPad, Mac)**: [Download WitNote](https://apps.apple.com/app/id6756833873). Core editor, local folders, and 1942 typewriter mode are free; one-time $9.99 Pro unlock covers all three platforms via Apple Family Sharing.
+- **Guides & Release Notes**: [hooosberg.com/en/apps/witnote/](https://hooosberg.com/en/apps/witnote/) · [v2.1.0 Architecture Notes](https://hooosberg.com/en/blog/witnote-v2-1-0-universal-1942-typewriter/)
+- **SOP.md Starter Templates & Field Notes**: [hooosberg.com/sop/](https://hooosberg.com/sop/)
+- **Privacy**: Plain local `.md` files only, no account, no telemetry. See [PRIVACY.md](PRIVACY.md).
+- **Companion Local-First Tools**: [NeedleVox](https://needlevox.hooosberg.com/) (offline Mac voice dictation into `.md`) · [SOP.md](https://github.com/hooosberg/SOP.md) (plain-text workflow spec for AI agents)
