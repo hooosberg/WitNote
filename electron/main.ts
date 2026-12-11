@@ -68,7 +68,7 @@ const settingsStore = new Store<AppSettings>({
 // ============ 菜单多语言支持 ============
 
 /**
- * 菜单翻译数据 - 支持 8 种语言
+ * 菜单翻译数据 - 支持 9 种语言
  */
 const allMenuTranslations: Record<string, any> = {
     zh: {
@@ -424,6 +424,51 @@ const allMenuTranslations: Record<string, any> = {
         showMainWindow: 'Mostrar ventana principal',
         enableSmartAutocomplete: 'Activar Autocompletado Inteligente',
         disableSmartAutocomplete: 'Desactivar Autocompletado Inteligente'
+    },
+    ar: {
+        about: 'حول {appName}',
+        preferences: 'التفضيلات...',
+        services: 'الخدمات',
+        hide: 'إخفاء {appName}',
+        hideOthers: 'إخفاء الآخرين',
+        unhide: 'إظهار الكل',
+        quit: 'إنهاء {appName}',
+        file: 'ملف',
+        newArticle: 'مقال جديد',
+        newFolder: 'مجلد جديد',
+        closeWindow: 'إغلاق النافذة',
+        edit: 'تحرير',
+        undo: 'تراجع',
+        redo: 'إعادة',
+        cut: 'قص',
+        copy: 'نسخ',
+        paste: 'لصق',
+        pasteAndMatchStyle: 'لصق ومطابقة النمط',
+        delete: 'حذف',
+        selectAll: 'تحديد الكل',
+        view: 'عرض',
+        focusMode: 'وضع التركيز',
+        cycleEditorMode: 'تبديل وضع المحرر',
+        reload: 'إعادة التحميل',
+        forceReload: 'فرض إعادة التحميل',
+        devTools: 'أدوات المطوّر',
+        actualSize: 'الحجم الفعلي',
+        zoomIn: 'تكبير',
+        zoomOut: 'تصغير',
+        fullscreen: 'تبديل ملء الشاشة',
+        window: 'نافذة',
+        minimize: 'تصغير إلى الشريط',
+        zoom: 'تكبير النافذة',
+        front: 'إحضار الكل إلى الأمام',
+        close: 'إغلاق',
+        help: 'مساعدة',
+        visitGitHub: 'زيارة GitHub',
+        visitWebsite: 'الموقع الرسمي',
+        openSettings: 'فتح الإعدادات',
+        toggleFocusMode: 'تبديل وضع التركيز',
+        showMainWindow: 'إظهار النافذة الرئيسية',
+        enableSmartAutocomplete: 'تفعيل الإكمال الذكي',
+        disableSmartAutocomplete: 'تعطيل الإكمال الذكي'
     }
 }
 
@@ -441,7 +486,8 @@ function detectSystemLanguage(): string {
         'ko': 'ko', 'ko-KR': 'ko',
         'fr': 'fr', 'fr-FR': 'fr', 'fr-CA': 'fr',
         'de': 'de', 'de-DE': 'de', 'de-AT': 'de', 'de-CH': 'de',
-        'es': 'es', 'es-ES': 'es', 'es-MX': 'es', 'es-AR': 'es'
+        'es': 'es', 'es-ES': 'es', 'es-MX': 'es', 'es-AR': 'es',
+        'ar': 'ar'
     }
 
     // 完整匹配
