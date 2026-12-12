@@ -38,8 +38,8 @@
 </p>
 
 <p align="center">
-  <a href="https://hooosberg.com/apps/witnote/">中文官网与配置说明</a> ·
-  <a href="https://hooosberg.com/en/blog/witnote-v2-1-0-universal-1942-typewriter/">v2.1.0 更新日志</a> ·
+  <a href="https://hooosberg.com/apps/witnote/?utm_source=witnote&utm_medium=readme">中文官网与配置说明</a> ·
+  <a href="https://hooosberg.com/en/blog/witnote-v2-1-0-universal-1942-typewriter/?utm_source=witnote&utm_medium=readme">v2.1.0 更新日志</a> ·
   <a href="https://apps.apple.com/app/id6756833873">App Store 下载（174 个海外区可用 · 核心免费 / $9.99 买断）</a>
 </p>
 
@@ -147,7 +147,7 @@ WitNote v2.1+ 基于 **Swift & SwiftUI 原生架构** 适配全套 Apple 设备�
 ## 隐私边界、下载与配套工具
 
 - **App Store 下载（iPhone / iPad / Mac）**：[前往 App Store](https://apps.apple.com/app/id6756833873)（支持 174 个海外区域，内置简体中文；基础编辑与 1942 打字机免费，$9.99 一次买断解锁三端导出与家庭共享）。
-- **中文指南与更新记录**：[hooosberg.com/apps/witnote/](https://hooosberg.com/apps/witnote/)
-- **SOP.md 起步模板与实战笔记**：[hooosberg.com/sop/](https://hooosberg.com/sop/)
+- **中文指南与更新记录**：[hooosberg.com/apps/witnote/](https://hooosberg.com/apps/witnote/?utm_source=witnote&utm_medium=readme)
+- **SOP.md 起步模板与实战笔记**：[hooosberg.com/sop/](https://hooosberg.com/sop/?utm_source=witnote&utm_medium=readme)
 - **隐私边界**：纯本地 `.md` 文件读写，免账号、无遥测，详见 [PRIVACY.md](../PRIVACY.md)。
-- **配套本地工具**：[NeedleVox 轻声说](https://needlevox.hooosberg.com/)（macOS 离线语音听写） · [SOP.md](https://github.com/hooosberg/SOP.md)（纯文本 AI 工作流规范）
+- **配套本地工具**：[NeedleVox 轻声说](https://needlevox.hooosberg.com/zh?utm_source=witnote&utm_medium=readme)（macOS 离线语音听写） · [LeanTake 恰录](https://leantake.hooosberg.com/zh?utm_source=witnote&utm_medium=readme)（4.6 MB 零等待 Mac 录屏） · [Tedcub](https://tedcub.hooosberg.com/zh?utm_source=witnote&utm_medium=readme)（免费开源 AI 聊天工作台） · [SOP.md](https://github.com/hooosberg/SOP.md)（纯文本 AI 工作流规范）

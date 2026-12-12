@@ -38,8 +38,8 @@
 </p>
 
 <p align="center">
-  <a href="https://hooosberg.com/en/apps/witnote/">Website &amp; Setup Guides</a> ·
-  <a href="https://hooosberg.com/en/blog/witnote-v2-1-0-universal-1942-typewriter/">v2.1.0 Release Story</a> ·
+  <a href="https://hooosberg.com/en/apps/witnote/?utm_source=witnote&utm_medium=readme">Website &amp; Setup Guides</a> ·
+  <a href="https://hooosberg.com/en/blog/witnote-v2-1-0-universal-1942-typewriter/?utm_source=witnote&utm_medium=readme">v2.1.0 Release Story</a> ·
   <a href="https://apps.apple.com/app/id6756833873">App Store (Free Core · $9.99 One-Time Pro)</a>
 </p>
 
@@ -167,7 +167,7 @@ npm run dev
 ## Privacy, Download & Related Tools
 
 - **App Store (iPhone, iPad, Mac)**: [Download WitNote](https://apps.apple.com/app/id6756833873). Core editor, local folders, and 1942 typewriter mode are free; one-time $9.99 Pro unlock covers all three platforms via Apple Family Sharing.
-- **Guides & Release Notes**: [hooosberg.com/en/apps/witnote/](https://hooosberg.com/en/apps/witnote/) · [v2.1.0 Architecture Notes](https://hooosberg.com/en/blog/witnote-v2-1-0-universal-1942-typewriter/)
-- **SOP.md Starter Templates & Field Notes**: [hooosberg.com/sop/](https://hooosberg.com/sop/)
+- **Guides & Release Notes**: [hooosberg.com/en/apps/witnote/](https://hooosberg.com/en/apps/witnote/?utm_source=witnote&utm_medium=readme) · [v2.1.0 Architecture Notes](https://hooosberg.com/en/blog/witnote-v2-1-0-universal-1942-typewriter/?utm_source=witnote&utm_medium=readme)
+- **SOP.md Starter Templates & Field Notes**: [hooosberg.com/sop/](https://hooosberg.com/sop/?utm_source=witnote&utm_medium=readme)
 - **Privacy**: Plain local `.md` files only, no account, no telemetry. See [PRIVACY.md](PRIVACY.md).
-- **Companion Local-First Tools**: [NeedleVox](https://needlevox.hooosberg.com/) (offline Mac voice dictation into `.md`) · [SOP.md](https://github.com/hooosberg/SOP.md) (plain-text workflow spec for AI agents)
+- **Companion Local-First Tools**: [NeedleVox](https://needlevox.hooosberg.com/?utm_source=witnote&utm_medium=readme) (offline Mac voice dictation into `.md`) · [LeanTake](https://leantake.hooosberg.com/?utm_source=witnote&utm_medium=readme) (4.6 MB zero-export Mac screen recorder) · [Tedcub](https://tedcub.hooosberg.com/?utm_source=witnote&utm_medium=readme) (free AI chat workbench) · [SOP.md](https://github.com/hooosberg/SOP.md) (plain-text workflow spec for AI agents)
