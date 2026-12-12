@@ -81,6 +81,7 @@ const LANGUAGES: { code: LanguageCode; label: string }[] = [
     { code: 'de', label: 'Deutsch (German)' },
     { code: 'es', label: 'Español (Spanish)' },
     { code: 'zh-TW', label: '繁體中文 (Traditional Chinese)' },
+    { code: 'ar', label: 'العربية (Arabic)' },
 ];
 
 interface SettingsProps {
