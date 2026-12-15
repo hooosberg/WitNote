@@ -43,6 +43,9 @@
   <a href="https://apps.apple.com/app/id6756833873">App Store 下载（174 个海外区可用 · 核心免费 / $9.99 买断）</a>
 </p>
 
+> [!NOTE]
+> **仓库代码版本说明**：本公开仓库保留的是 **开源 `v2.0.1` Electron / TypeScript 历史代码库**（`electron/`、`src/`，已冻结维护，可供参考或自行编译）。当前在售的 **v2.1+ 约 23 MB 纯原生 Swift & Apple MLX 版本**（支持 iPhone / iPad / Mac）为闭源商业版，通过 [Apple App Store](https://apps.apple.com/app/id6756833873) 发行。
+
 ---
 
 ## 实机演示：1942 拟物机械打字机模式（免费皮肤）

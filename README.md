@@ -43,6 +43,9 @@
   <a href="https://apps.apple.com/app/id6756833873">App Store (Free Core · $9.99 One-Time Pro)</a>
 </p>
 
+> [!NOTE]
+> **Repository Scope & Edition Notice**: This public repository preserves the **open-source `v2.0.1` Electron / TypeScript codebase** (`electron/`, `src/`, maintenance-frozen) for community reference and self-building. Active commercial development (**v2.1+**, `~23 MB` native Swift & Apple MLX for iPhone, iPad, and Mac) is closed-source and distributed via the [Apple App Store](https://apps.apple.com/app/id6756833873).
+
 ---
 
 ## Live Demo: 1942 Mechanical Typewriter Mode (Free Skin)
