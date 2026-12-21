@@ -2,8 +2,13 @@ const sharp = require('sharp');
 const path = require('path');
 const fs = require('fs');
 
-const INPUT_IMAGE = '/Users/maohuhu/.gemini/antigravity/brain/0104856a-6342-4869-aadb-1067cea51f35/dmg_background_raw_1766590222844.png';
-const OUTPUT_DIR = '/Users/maohuhu/Desktop/编程项目/智简witnote笔记本/build/dmg-background';
+const INPUT_IMAGE = process.argv[2];
+const OUTPUT_DIR = process.argv[3] || path.resolve(__dirname, '../build/dmg-background');
+
+if (!INPUT_IMAGE) {
+    console.error('Usage: node scripts/process-bg.js <input-image-path> [output-dir]');
+    process.exit(1);
+}
 
 async function processImage() {
     try {

@@ -40,11 +40,12 @@
 <p align="center">
   <a href="https://hooosberg.com/apps/witnote/?utm_source=witnote&utm_medium=readme">中文官网与配置说明</a> ·
   <a href="https://hooosberg.com/en/blog/witnote-v2-1-0-universal-1942-typewriter/?utm_source=witnote&utm_medium=readme">v2.1.0 更新日志</a> ·
-  <a href="https://apps.apple.com/app/id6756833873">App Store 下载（174 个海外区可用 · 核心免费 / $9.99 买断）</a>
+  <a href="https://apps.apple.com/app/id6756833873">App Store（v2.1+ 原生版）</a> ·
+  <a href="https://github.com/hooosberg/WitNote/releases/tag/v2.0.1">开源版 v2.0.1 下载（macOS · Windows · Linux）</a>
 </p>
 
 > [!NOTE]
-> **仓库代码版本说明**：本公开仓库保留的是 **开源 `v2.0.1` Electron / TypeScript 历史代码库**（`electron/`、`src/`，已冻结维护，可供参考或自行编译）。当前在售的 **v2.1+ 约 23 MB 纯原生 Swift & Apple MLX 版本**（支持 iPhone / iPad / Mac）为闭源商业版，通过 [Apple App Store](https://apps.apple.com/app/id6756833873) 发行。
+> **仓库代码版本说明**：本公开仓库保留的是 **开源 `v2.0.1` Electron / TypeScript 历史代码库**（`electron/`、`src/`，已冻结维护，可供参考或自行编译），并在 [GitHub Releases](https://github.com/hooosberg/WitNote/releases/tag/v2.0.1) 提供 **macOS、Windows、Linux** 预编译安装包。当前在售的 **v2.1+ 约 23 MB 纯原生 Swift & Apple MLX 版本**（支持 iPhone / iPad / Mac）为闭源商业版，通过 [Apple App Store](https://apps.apple.com/app/id6756833873) 发行。
 
 ---
 
@@ -81,7 +82,7 @@ WitNote v2.1+ 基于 **Swift & SwiftUI 原生架构** 适配全套 Apple 设备�
 | **iPad** | iPadOS | 分屏多任务与外接键盘快捷键、图书阅读模式、多栏 Markdown 写作工作台 | App Store 已上架 |
 | **Mac** | macOS (Apple Silicon / Intel) | 快速打开本地目录、双栏 GFM 与 LaTeX 实时渲染、局域网 Ollama 与 MLX 加速 | Mac App Store 已上架*（v2.1 同步推送中）* |
 
-- **发行区域说明**：面向全球 **174 个 App Store 区域**（不含中国大陆区）发行，支持**简体中文、繁体中文等 14 种语言**。
+- **多语言支持**：原生支持**简体中文、繁体中文、英语、日语、韩语等 14 种语言**，一份买断支持 iPhone / iPad / Mac 三端与 Apple 家庭共享。
 
 ---
 
@@ -136,21 +137,46 @@ WitNote v2.1+ 基于 **Swift & SwiftUI 原生架构** 适配全套 Apple 设备�
 
 ---
 
-## 关于本开源仓库（历史源码归档说明）
+## 开源版下载（v2.0.1 冻结归档 · 三端安装包）
+
+早期基于 MIT 协议开源的 **WitNote v2.0.1（Electron 版）** 已提供 **macOS、Windows、Linux** 三端安装包，可直接前往 [GitHub Releases](https://github.com/hooosberg/WitNote/releases/tag/v2.0.1) 下载：
+
+| 平台 | 安装包 | AI 能力说明（v2.0.1） |
+| :--- | :--- | :--- |
+| **macOS（Apple Silicon）** | `WitNote-2.0.1.dmg` *（Developer ID 签名并公证）* | 本地 `.md` + Ollama + BYOK API + WebLLM |
+| **Windows（x64 / ARM64）** | `WitNote-2.0.1-setup-x64.exe` / `WitNote-2.0.1-setup-arm64.exe` | 本地 `.md` + Ollama + BYOK API *（未内置 WebLLM）* |
+| **Linux（x64）** | `WitNote-2.0.1-x86_64.AppImage` / `WitNote-2.0.1-amd64.deb` | 本地 `.md` + Ollama + BYOK API *（未内置 WebLLM）* |
 
 > [!NOTE]
-> **仓库定位与维护状态说明**
+> **版本定位与维护说明**
 >
 > - **当前活跃版本**：**WitNote（v2.1+）** 已转向 **Apple 生态原生 Swift & SwiftUI 架构**，在 Apple App Store 持续更新维护（[前往 App Store 获取最新版](https://apps.apple.com/app/id6756833873)）。
-> - **早期开源代码（已冻结归档）**：本仓库中保留的早期 Electron/Vite 开源代码（`v2.0.1`）**已停止功能更新并保持原样冻结**，依据 MIT 协议继续公开，仅供技术参考与历史留档。
-> - **社区与反馈**：本仓库继续作为 WitNote 的产品展示主页、多语种说明中心与用户 Issue 反馈入口，欢迎随时提交功能建议！
+> - **开源版本（已冻结归档）**：`v2.0.1` Electron/Vite 开源代码与三端安装包依据 MIT 协议继续公开提供下载，**已停止功能迭代**，不包含 v2.1+ 的 1942 拟物机械打字机皮肤与 Apple MLX 引擎。
+> - **Windows / Linux 离线 AI**：两端构建默认开启 `DISABLE_WEBLLM=true`，如需完全离线使用 AI，请配合本机 [Ollama](https://ollama.com) 接入使用。
+> - **社区与反馈**：欢迎通过 Issues 提交使用反馈或功能建议！
 
 ---
 
-## 隐私边界、下载与配套工具
+## 更多独立分发与开源软件
 
-- **App Store 下载（iPhone / iPad / Mac）**：[前往 App Store](https://apps.apple.com/app/id6756833873)（支持 174 个海外区域，内置简体中文；基础编辑与 1942 打字机免费，$9.99 一次买断解锁三端导出与家庭共享）。
+如果你喜欢本地优先、轻巧克制的工具，也可以顺便看看我们近期维护的其他独立软件：
+
+| 软件 | 平台 | 一句话介绍 |
+| :--- | :--- | :--- |
+| **[Tedcub](https://tedcub.hooosberg.com/zh?utm_source=witnote&utm_medium=readme)** | macOS · Windows *（MIT 开源）* | 本地优先 AI 桌面聊天工作台，内置免费模型路由、多智能体群聊与 SOP.md |
+| **[轻声说 NeedleVox](https://needlevox.hooosberg.com/zh?utm_source=witnote&utm_medium=readme)** | macOS *（30 天免费试用）* | ~3.2 MB 原生离线语音输入法，专为 Vibe Coding 打造，自动去口语废话 |
+| **[恰录 LeanTake](https://leantake.hooosberg.com/zh?utm_source=witnote&utm_medium=readme)** | macOS *（核心免费 + 买断）* | 录完即完成的原生 Mac 录屏，支持暂停、画笔圈点与放大镜，免导出 |
+| **[AgentLimb](https://agentlimb.com/?utm_source=witnote&utm_medium=readme)** | Chrome · Win / macOS / Linux | 本地 MCP 浏览器控制扩展，让任意 AI 智能体直接操作已登录网页 |
+| **[SOP.md](https://github.com/hooosberg/SOP.md)** | 开放协议 *（MIT 开源）* | 面向 AI 智能体的纯文本工作流契约与避坑记忆协议 |
+| **[Tedcub Robot](https://github.com/hooosberg/tedcub-robot)** | 开源项目 *（Apache-2.0）* | 基于 MuJoCo 真物理仿真与 SOP.md 记忆的具身智能体工作台 |
+| **[GlotShot](https://github.com/hooosberg/GlotShot/releases/latest)** | macOS | 独立发行的桌面小工具（GitHub Releases 直接下载） |
+| **[DockTouchBar](https://github.com/hooosberg/DockTouchBar/releases/latest)** | macOS | 独立发行的 Dock / Touch Bar 工具（GitHub Releases 直接下载） |
+
+---
+
+## 隐私边界与链接
+
+- **App Store 下载（iPhone / iPad / Mac）**：[前往 App Store](https://apps.apple.com/app/id6756833873)（内置简体中文；基础编辑与 1942 打字机免费，$9.99 一次买断解锁三端导出与家庭共享）。
+- **开源版 v2.0.1 三端安装包**：[前往 GitHub Releases 下载](https://github.com/hooosberg/WitNote/releases/tag/v2.0.1)（macOS / Windows / Linux）。
 - **中文指南与更新记录**：[hooosberg.com/apps/witnote/](https://hooosberg.com/apps/witnote/?utm_source=witnote&utm_medium=readme)
-- **SOP.md 起步模板与实战笔记**：[hooosberg.com/sop/](https://hooosberg.com/sop/?utm_source=witnote&utm_medium=readme)
 - **隐私边界**：纯本地 `.md` 文件读写，免账号、无遥测，详见 [PRIVACY.md](../PRIVACY.md)。
-- **配套本地工具**：[NeedleVox 轻声说](https://needlevox.hooosberg.com/zh?utm_source=witnote&utm_medium=readme)（macOS 离线语音听写） · [LeanTake 恰录](https://leantake.hooosberg.com/zh?utm_source=witnote&utm_medium=readme)（4.6 MB 零等待 Mac 录屏） · [Tedcub](https://tedcub.hooosberg.com/zh?utm_source=witnote&utm_medium=readme)（免费开源 AI 聊天工作台） · [SOP.md](https://github.com/hooosberg/SOP.md)（纯文本 AI 工作流规范）

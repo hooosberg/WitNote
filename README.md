@@ -40,11 +40,12 @@
 <p align="center">
   <a href="https://hooosberg.com/en/apps/witnote/?utm_source=witnote&utm_medium=readme">Website &amp; Setup Guides</a> ·
   <a href="https://hooosberg.com/en/blog/witnote-v2-1-0-universal-1942-typewriter/?utm_source=witnote&utm_medium=readme">v2.1.0 Release Story</a> ·
-  <a href="https://apps.apple.com/app/id6756833873">App Store (Free Core · $9.99 One-Time Pro)</a>
+  <a href="https://apps.apple.com/app/id6756833873">App Store (v2.1+ Native Swift)</a> ·
+  <a href="https://github.com/hooosberg/WitNote/releases/tag/v2.0.1">Open-Source v2.0.1 Downloads (macOS · Windows · Linux)</a>
 </p>
 
 > [!NOTE]
-> **Repository Scope & Edition Notice**: This public repository preserves the **open-source `v2.0.1` Electron / TypeScript codebase** (`electron/`, `src/`, maintenance-frozen) for community reference and self-building. Active commercial development (**v2.1+**, `~23 MB` native Swift & Apple MLX for iPhone, iPad, and Mac) is closed-source and distributed via the [Apple App Store](https://apps.apple.com/app/id6756833873).
+> **Repository Scope & Edition Notice**: This public repository preserves the **open-source `v2.0.1` Electron / TypeScript codebase** (`electron/`, `src/`, maintenance-frozen) with pre-built installers for **macOS, Windows, and Linux** on [GitHub Releases](https://github.com/hooosberg/WitNote/releases/tag/v2.0.1). Active commercial development (**v2.1+**, `~23 MB` native Swift & Apple MLX for iPhone, iPad, and Mac) is closed-source and distributed via the [Apple App Store](https://apps.apple.com/app/id6756833873).
 
 ---
 
@@ -81,7 +82,7 @@ WitNote v2.1+ is built natively in **Swift & SwiftUI** for every Apple screen yo
 | **iPad** | iPadOS | Split-screen & external keyboard shortcuts, Book Mode reading, multi-pane Markdown workspace | Live on App Store |
 | **Mac** | macOS (Apple Silicon & Intel) | Local folder vault, dual-pane live GFM + LaTeX, local Ollama LAN & MLX acceleration | Live on Mac App Store *(v2.1 update rolling out)* |
 
-- **174 App Store Regions**: Available globally across 174 App Store storefronts (excluding Mainland China) with full localization across **14 languages** (including English, Simplified/Traditional Chinese, Japanese, Korean, German, French, Spanish, and more).
+- **Global App Store Availability**: Available on the Apple App Store with full localization across **14 languages** (including English, Simplified/Traditional Chinese, Japanese, Korean, German, French, Spanish, and more).
 - **One Universal App**: Buy Pro once ($9.99) to unlock across your iPhone, iPad, Mac, and up to 6 Family Sharing members.
 
 ---
@@ -143,14 +144,23 @@ No. WitNote is a Universal Apple App Store app. Core Markdown editing and the 19
 
 ---
 
-## About This Repository (Legacy Open-Source Codebase Notice)
+## Open-Source Edition Downloads (v2.0.1 Legacy · Frozen)
+
+Pre-built installers from the frozen MIT-licensed Electron codebase (**v2.0.1**) are available for **macOS, Windows, and Linux** on [GitHub Releases](https://github.com/hooosberg/WitNote/releases/tag/v2.0.1):
+
+| Platform | Installer | AI Capabilities in v2.0.1 |
+| :--- | :--- | :--- |
+| **macOS (Apple Silicon)** | `WitNote-2.0.1.dmg` *(Developer ID signed & notarized)* | Local `.md` + Ollama + BYOK API + WebLLM |
+| **Windows (x64 / ARM64)** | `WitNote-2.0.1-setup-x64.exe` / `WitNote-2.0.1-setup-arm64.exe` | Local `.md` + Ollama + BYOK API *(WebLLM disabled)* |
+| **Linux (x64)** | `WitNote-2.0.1-x86_64.AppImage` / `WitNote-2.0.1-amd64.deb` | Local `.md` + Ollama + BYOK API *(WebLLM disabled)* |
 
 > [!NOTE]
-> **Repository Role & Maintenance Status**
+> **About the Legacy v2.0.1 Open-Source Edition**
 >
 > - **Active Product**: Active development of **WitNote (v2.1+)** has moved exclusively to the **native Swift & SwiftUI Apple App Store edition** for **iPhone, iPad, and Mac** ([Download on the App Store](https://apps.apple.com/app/id6756833873)).
-> - **Legacy Open-Source Code (Frozen / Archived)**: The legacy Electron/Vite source code preserved in this repository (`v2.0.1`) is **maintenance-frozen and no longer actively updated**; it remains publicly accessible under the MIT License strictly for historical reference, study, or community self-building.
-> - **Issues & Feedback**: This repository remains open as WitNote's official showcase, changelog hub, and community feedback channel. Feel free to open an Issue for feature requests or bug reports!
+> - **Frozen Open-Source Code (MIT)**: The `v2.0.1` Electron/Vite release and source code are **maintenance-frozen** and kept available under the MIT License for archival reference, desktop cross-platform use, and self-building. They do **not** include the v2.1+ 1942 mechanical typewriter skin or Apple MLX engine.
+> - **Offline AI on Windows / Linux**: Windows and Linux packages are built with `DISABLE_WEBLLM=true`; for offline local AI on those platforms, install [Ollama](https://ollama.com) and connect it directly inside WitNote settings.
+> - **Issues & Feedback**: Feel free to open an Issue for feature requests or bug reports!
 
 <details>
 <summary>Legacy Electron Source (v2.0.1, Frozen): Local Build Reference</summary>
@@ -162,15 +172,31 @@ npm install
 npm run dev
 ```
 
-*Legacy source code is provided as-is under the MIT License without active maintenance or pre-built binaries.*
+*Legacy source code is provided as-is under the MIT License without active feature maintenance.*
 </details>
 
 ---
 
-## Privacy, Download & Related Tools
+## More Standalone & Open-Source Apps
 
-- **App Store (iPhone, iPad, Mac)**: [Download WitNote](https://apps.apple.com/app/id6756833873). Core editor, local folders, and 1942 typewriter mode are free; one-time $9.99 Pro unlock covers all three platforms via Apple Family Sharing.
+If you enjoy local-first, low-bloat software, explore our other recent standalone tools:
+
+| App | Platform | What It Does |
+| :--- | :--- | :--- |
+| **[Tedcub](https://tedcub.hooosberg.com/?utm_source=witnote&utm_medium=readme)** | macOS · Windows *(MIT)* | Local-first AI desktop chat OS with built-in free model routing, multi-agent rooms, and SOP.md |
+| **[NeedleVox](https://needlevox.hooosberg.com/?utm_source=witnote&utm_medium=readme)** | macOS *(30-day free trial)* | ~3.2 MB native offline voice dictation built for Vibe Coding and clean filler-free text |
+| **[LeanTake](https://leantake.hooosberg.com/?utm_source=witnote&utm_medium=readme)** | macOS *(Free core + Pro)* | Zero-export native screen recorder with pause, annotations, and magnifier for tutorials |
+| **[AgentLimb](https://agentlimb.com/?utm_source=witnote&utm_medium=readme)** | Chrome · Windows / macOS / Linux | Local MCP browser-control extension giving any AI agent hands in your logged-in browser |
+| **[SOP.md](https://github.com/hooosberg/SOP.md)** | Open Spec *(MIT)* | Plain-text workflow contract and time-decayed memory protocol for AI agents |
+| **[Tedcub Robot](https://github.com/hooosberg/tedcub-robot)** | Open Source *(Apache-2.0)* | Physics-verified MuJoCo embodied agent workbench powered by SOP.md |
+| **[GlotShot](https://github.com/hooosberg/GlotShot/releases/latest)** | macOS | Standalone utility release on GitHub Releases |
+| **[DockTouchBar](https://github.com/hooosberg/DockTouchBar/releases/latest)** | macOS | Standalone Dock/Touch Bar utility on GitHub Releases |
+
+---
+
+## Privacy & Links
+
+- **App Store (iPhone, iPad, Mac)**: [Download WitNote](https://apps.apple.com/app/id6756833873) — core editor, local folders, and 1942 typewriter mode are free; one-time $9.99 Pro unlock covers all three platforms via Apple Family Sharing.
+- **Open-Source Legacy Downloads (v2.0.1)**: [macOS / Windows / Linux on GitHub Releases](https://github.com/hooosberg/WitNote/releases/tag/v2.0.1)
 - **Guides & Release Notes**: [hooosberg.com/en/apps/witnote/](https://hooosberg.com/en/apps/witnote/?utm_source=witnote&utm_medium=readme) · [v2.1.0 Architecture Notes](https://hooosberg.com/en/blog/witnote-v2-1-0-universal-1942-typewriter/?utm_source=witnote&utm_medium=readme)
-- **SOP.md Starter Templates & Field Notes**: [hooosberg.com/sop/](https://hooosberg.com/sop/?utm_source=witnote&utm_medium=readme)
 - **Privacy**: Plain local `.md` files only, no account, no telemetry. See [PRIVACY.md](PRIVACY.md).
-- **Companion Local-First Tools**: [NeedleVox](https://needlevox.hooosberg.com/?utm_source=witnote&utm_medium=readme) (offline Mac voice dictation into `.md`) · [LeanTake](https://leantake.hooosberg.com/?utm_source=witnote&utm_medium=readme) (4.6 MB zero-export Mac screen recorder) · [Tedcub](https://tedcub.hooosberg.com/?utm_source=witnote&utm_medium=readme) (free AI chat workbench) · [SOP.md](https://github.com/hooosberg/SOP.md) (plain-text workflow spec for AI agents)
