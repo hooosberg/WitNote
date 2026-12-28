@@ -45,7 +45,7 @@
 </p>
 
 > [!NOTE]
-> **仓库代码版本说明**：本公开仓库保留的是 **开源 `v2.0.1` Electron / TypeScript 历史代码库**（`electron/`、`src/`，已冻结维护，可供参考或自行编译），并在 [GitHub Releases](https://github.com/hooosberg/WitNote/releases/tag/v2.0.1) 提供 **macOS、Windows、Linux** 预编译安装包。当前在售的 **v2.1+ 约 23 MB 纯原生 Swift & Apple MLX 版本**（支持 iPhone / iPad / Mac）为闭源商业版，通过 [Apple App Store](https://apps.apple.com/app/id6756833873) 发行。
+> **仓库代码版本说明**：本公开仓库保留的是 **开源 `v2.0.1` Electron / TypeScript 历史代码库**（`electron/`、`src/`，已冻结维护，可供参考或自行编译），并在 [GitHub Releases](https://github.com/hooosberg/WitNote/releases/tag/v2.0.1) 提供 **macOS、Windows、Linux** 预编译安装包。当前在售的 **v2.1+ 约 23 MB 纯原生 Swift & Apple MLX 版本**（支持 iPhone / iPad / Mac）为闭源商业版，通过 [Apple App Store](https://apps.apple.com/app/id6756833873) 发行。 如果你在找持续维护的 **Windows 与 macOS** 本地优先 AI 桌面工作台，可查看我们另一款 MIT 开源多智能体桌面软件 **[Tedcub](https://github.com/hooosberg/tedcub)**。
 
 ---
 
