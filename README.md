@@ -45,7 +45,7 @@
 </p>
 
 > [!NOTE]
-> **Repository Scope & Edition Notice**: This public repository preserves the **open-source `v2.0.1` Electron / TypeScript codebase** (`electron/`, `src/`, maintenance-frozen) with pre-built installers for **macOS, Windows, and Linux** on [GitHub Releases](https://github.com/hooosberg/WitNote/releases/tag/v2.0.1). Active commercial development (**v2.1+**, `~23 MB` native Swift & Apple MLX for iPhone, iPad, and Mac) is closed-source and distributed via the [Apple App Store](https://apps.apple.com/app/id6756833873).
+> **Repository Scope & Edition Notice**: This public repository preserves the **open-source `v2.0.1` Electron / TypeScript codebase** (`electron/`, `src/`, maintenance-frozen) with pre-built installers for **macOS, Windows, and Linux** on [GitHub Releases](https://github.com/hooosberg/WitNote/releases/tag/v2.0.1). Active commercial development (**v2.1+**, `~23 MB` native Swift & Apple MLX for iPhone, iPad, and Mac) is closed-source and distributed via the [Apple App Store](https://apps.apple.com/app/id6756833873). Looking for an actively maintained **Windows & macOS** local-first AI workspace? Check out our MIT open-source multi-agent desktop app **[Tedcub](https://github.com/hooosberg/tedcub)**.
 
 ---
 
