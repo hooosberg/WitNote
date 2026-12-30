@@ -4,9 +4,32 @@
 
 ---
 
-## 📌 当前版本: v1.3.0
+## 📌 当前版本: v2.0.2（开源 Electron 版）
 
-**最后更新**: 2026-01-03
+**最后更新**: 2026-12-31
+
+> 说明：本仓库仅维护 **开源 Electron 版（`v2.0.x`）**；Mac App Store / iOS 原生 Swift 版为独立工程与独立版本号线。
+
+---
+
+## 🛡️ v2.0.2 安全加固发布 (2026-12-31)
+
+- **Commit / Tag**: `d4cea89` / `v2.0.2` · [GitHub Release](https://github.com/hooosberg/WitNote/releases/tag/v2.0.2) · [安全修复详单](docs/dev/2026-12-31-v2.0.2-security-hardening/SECURITY.md)
+- 🔒 **Vault 路径与符号链接隔离**: 将 `fs:*` IPC、目录读取/监听、`readFileBuffer` 与 `local-file://` 协议锁定至 Vault 根目录，增加 `realpath` 符号链接逃逸校验与图片扩展名白名单。
+- 🧹 **HTML / DOCX / PDF / KaTeX 净化**: 为 `mammoth` DOCX 预览与 `marked` PDF 导出补齐 `DOMPurify` 净化；KaTeX 禁用 `trust`，报错回退做 HTML 转义；将本地图片路径解析前置至 `DOMPurify` 之前。
+- 🛡️ **窗口与导航护栏**: PDF `printWindow` 启用 `sandbox: true` 与 `javascript: false`、拒绝导航/弹窗并转义 `<title>`；图片下载限制 `http`/`https`；主窗口拦截非预期 `will-navigate`。
+- ✅ **输入校验与扫描卫生**: 校验 Ollama 模型名格式；移除 `scripts/check-security.sh` 旧硬编码字面量并扩充敏感特征规则。
+- 📦 **三端分发与公证**: 发布 macOS `arm64` DMG（Developer ID 签名与双重 Apple 公证）、Windows `x64`/`arm64` 安装包、Linux `x86_64` AppImage / `amd64` deb 及 `SHA256SUMS.txt`。
+- 🌍 **合并社区更新**: 包含阿拉伯语翻译（PR #20）及 README 开源范围说明更新。
+
+---
+
+## 🚀 v2.0.1 (Build 1) 发布亮点 (2026-08-24)
+
+- 详见 [`docs/dev/2026-08-24-v2.0.1-build1/SUMMARY.md`](docs/dev/2026-08-24-v2.0.1-build1/SUMMARY.md)。
+- 🛡️ Markdown 预览与 AI 对话输出引入 `DOMPurify.sanitize()`；外链改为系统默认浏览器打开。
+- 🧮 重构 LaTeX 多行公式渲染管道（Issue #14）；AI 对话栏新增一键清空会话（Issue #18）。
+- 🧹 移除冗余 WebLLM 依赖，聚焦 Ollama 与 Cloud API；提供 Windows/Linux 双架构安装包。
 
 ---
 

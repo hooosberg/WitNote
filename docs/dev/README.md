@@ -8,6 +8,7 @@
 
 | 周期编号 / 文件夹 | 周期版本 | 核心任务 | 状态 | 完结日期 |
 | :--- | :--- | :--- | :--- | :--- |
+| [`2026-12-31-v2.0.2-security-hardening/`](./2026-12-31-v2.0.2-security-hardening/) | **v2.0.2** | 1. Vault 路径/符号链接逃逸隔离与 `local-file://` 白名单<br>2. DOCX/PDF/KaTeX 净化与图片路径解析前置 DOMPurify<br>3. `printWindow` 沙盒化、`will-navigate` 护栏、Ollama 校验<br>4. macOS 双重公证 + Win/Linux 5 件套发布与线上验收 | ✅ **已完结** | 2026-12-31 |
 | [`2026-08-24-v2.0.1-build1/`](./2026-08-24-v2.0.1-build1/) | **v2.0.1 (Build 1)** | 1. 本地开源/闭源架构完全分离<br>2. Markdown XSS 高危漏洞彻底修复<br>3. 官网 URL 迁移与 15 个 Issues 全部清零<br>4. LaTeX 多行公式重构与外链默认浏览器打开<br>5. 精简 WebLLM，Windows/Linux 双架构发布 | ✅ **已完结** | 2026-08-24 |
 
 ---
