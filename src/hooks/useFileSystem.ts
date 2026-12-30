@@ -5,6 +5,7 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
+import DOMPurify from 'dompurify'
 
 // 文件类型常量
 export const EDITABLE_EXTENSIONS = ['.md', '.txt']
@@ -896,9 +897,10 @@ export function useFileSystem(): UseFileSystemReturn {
         }
 
         try {
-            // 1. 使用 marked 将 Markdown 转换为 HTML
+            // 1. 使用 marked 将 Markdown 转换为 HTML 并安全净化
             const { marked } = await import('marked')
-            const htmlContent = await marked.parse(fileContent)
+            const rawHtml = await marked.parse(fileContent)
+            const htmlContent = DOMPurify.sanitize(rawHtml, { ALLOW_DATA_ATTR: false })
 
             // 2. 计算输出路径（同目录，同名 .pdf）
             const baseName = activeFile.name.replace(/\.md$/i, '')

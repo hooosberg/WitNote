@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react'
+import DOMPurify from 'dompurify'
 import './DocxViewer.css'
 
 interface DocxViewerProps {
@@ -22,9 +23,9 @@ const DocxViewer: React.FC<DocxViewerProps> = ({ filePath }) => {
                 // 通过 Electron IPC 读取文件 Buffer
                 const buffer = await window.fs.readFileBuffer(filePath)
 
-                // 转换为 HTML
+                // 转换为 HTML 并进行 XSS 安全净化
                 const result = await mammoth.convertToHtml({ arrayBuffer: buffer })
-                setHtmlContent(result.value)
+                setHtmlContent(DOMPurify.sanitize(result.value, { ALLOW_DATA_ATTR: false }))
 
                 if (result.messages.length > 0) {
                     console.warn('Mammoth warnings:', result.messages)

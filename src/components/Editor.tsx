@@ -43,12 +43,99 @@ marked.setOptions({
     breaks: true,     // 换行转 <br>
 })
 
+const escapeHtmlText = (value: string): string =>
+    value
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+
+const normalizePosixPath = (input: string): string => {
+    const slash = input.replace(/\\/g, '/')
+    const driveMatch = slash.match(/^([A-Za-z]:)(\/.*)?$/)
+    const prefix = driveMatch ? driveMatch[1] : (slash.startsWith('/') ? '/' : '')
+    const rest = driveMatch ? (driveMatch[2] || '') : slash
+    const parts = rest.split('/')
+    const stack: string[] = []
+    for (const part of parts) {
+        if (!part || part === '.') continue
+        if (part === '..') {
+            if (stack.length > 0 && stack[stack.length - 1] !== '..') {
+                stack.pop()
+            } else if (!prefix) {
+                stack.push('..')
+            }
+        } else {
+            stack.push(part)
+        }
+    }
+    if (driveMatch) return `${prefix}/${stack.join('/')}`
+    return `${prefix}${stack.join('/')}`
+}
+
+const encodeLocalFileUrl = (absPath: string): string => {
+    const normalized = normalizePosixPath(absPath)
+    const driveMatch = normalized.match(/^([A-Za-z]:)(\/.*)?$/)
+    if (driveMatch) {
+        const encoded = (driveMatch[2] || '').split('/').map(seg => encodeURIComponent(seg)).join('/')
+        return `local-file:///${driveMatch[1]}${encoded}`
+    }
+    const encoded = normalized.split('/').map(seg => encodeURIComponent(seg)).join('/')
+    return `local-file://${encoded.startsWith('/') ? '' : '/'}${encoded}`
+}
+
+/**
+ * 将预览 HTML 中的相对路径图片转换为 local-file:// URL（在 DOMPurify 净化之前执行）
+ * 严格限制解析结果必须位于 vaultPath 之内，防止路径穿越与属性注入
+ */
+const resolveImagePaths = (html: string, vaultPath?: string, filePath?: string): string => {
+    if (!vaultPath || !filePath) {
+        return html
+    }
+
+    const normalizedVault = normalizePosixPath(vaultPath).replace(/\/+$/, '')
+    const normalizedFile = filePath.replace(/\\/g, '/')
+    const fileDir = normalizedFile.includes('/')
+        ? normalizedFile.substring(0, normalizedFile.lastIndexOf('/'))
+        : ''
+    const basePath = fileDir ? `${normalizedVault}/${fileDir}` : normalizedVault
+
+    return html.replace(
+        /<img\s+([^>]*)src=(["'])([^"']+)\2([^>]*)>/gi,
+        (_match, before, quote, rawSrc, after) => {
+            const src = rawSrc.trim()
+            if (
+                src.startsWith('http://') ||
+                src.startsWith('https://') ||
+                src.startsWith('local-file://') ||
+                src.startsWith('data:image/')
+            ) {
+                return _match
+            }
+            if (src.startsWith('file://') || src.includes('\0') || /^[a-zA-Z]+:/.test(src)) {
+                return `<img ${before}src=${quote}${quote}${after}>`
+            }
+            const resolved = normalizePosixPath(`${basePath}/${src}`)
+            const vaultPrefix = normalizedVault + '/'
+            const isInside = /^[A-Za-z]:/.test(normalizedVault)
+                ? resolved.toLowerCase().startsWith(vaultPrefix.toLowerCase())
+                : resolved.startsWith(vaultPrefix)
+            if (!isInside) {
+                return `<img ${before}src=${quote}${quote}${after}>`
+            }
+            const fileUrl = encodeLocalFileUrl(resolved)
+            return `<img ${before}src="${escapeHtmlText(fileUrl)}"${after}>`
+        }
+    )
+}
+
 /**
  * 使用 marked + KaTeX 渲染 Markdown
- * 管道：公式预提取保护 ➔ marked 解析 ➔ KaTeX 渲染 ➔ DOMPurify 净化
- * 安全：彻底解决多行 LaTeX (aligned、矩阵、&、\\) 被 marked 转义破坏的问题，同时杜绝 XSS 注入
+ * 管道：公式预提取保护 ➔ marked 解析 ➔ KaTeX 渲染 ➔ 图片路径解析 ➔ DOMPurify 最终净化
+ * 安全：禁用 KaTeX trust，所有路径解析均在 DOMPurify 之前完成并锁定 Vault 边界
  */
-const renderMarkdown = (md: string): string => {
+const renderMarkdown = (md: string, vaultPath?: string, filePath?: string): string => {
     if (!md) return ''
     try {
         const latexBlocks: { id: string; formula: string; display: boolean }[] = []
@@ -83,18 +170,18 @@ const renderMarkdown = (md: string): string => {
         // 5. 调用 marked 解析 Markdown
         let html = marked(protectedMd) as string
 
-        // 6. 用 KaTeX 渲染公式并替换回 HTML
+        // 6. 用 KaTeX 渲染公式并替换回 HTML（禁用 trust 防止命令注入）
         for (const item of latexBlocks) {
             let renderedLatex = ''
             try {
                 renderedLatex = katex.renderToString(item.formula, {
                     displayMode: item.display,
                     throwOnError: false,
-                    trust: true
+                    trust: false
                 })
             } catch {
                 const delim = item.display ? '$$' : '$'
-                renderedLatex = `<span class="latex-error">${delim}${item.formula}${delim}</span>`
+                renderedLatex = `<span class="latex-error">${delim}${escapeHtmlText(item.formula)}${delim}</span>`
             }
             if (item.display) {
                 html = html.replace(`<p>${item.id}</p>`, renderedLatex)
@@ -102,60 +189,21 @@ const renderMarkdown = (md: string): string => {
             html = html.replace(item.id, renderedLatex)
         }
 
-        // 7. DOMPurify 安全净化，保留 KaTeX 和代码高亮所需的标签与属性
+        // 7. 在 DOMPurify 净化之前解析相对图片路径（确保净化为最终安全边界）
+        if (vaultPath && filePath) {
+            html = resolveImagePaths(html, vaultPath, filePath)
+        }
+
+        // 8. DOMPurify 安全净化，保留 KaTeX、代码高亮与 Vault 本地图片协议
         return DOMPurify.sanitize(html, {
             ADD_TAGS: ['annotation', 'semantics', 'math', 'mrow', 'mi', 'mo', 'mn', 'msup', 'msub', 'mfrac', 'span', 'div'],
             ADD_ATTR: ['class', 'style', 'aria-hidden'],
-            ALLOW_DATA_ATTR: false
+            ALLOW_DATA_ATTR: false,
+            ALLOWED_URI_REGEXP: /^(?:(?:(?:f|ht)tps?|mailto|tel|local-file):|data:image\/|[^a-z]|[a-z+.\-]+(?:[^a-z+.\-:]|$))/i
         })
     } catch {
         return DOMPurify.sanitize(md)
     }
-}
-
-/**
- * 将预览 HTML 中的相对路径图片转换为 file:// URL
- * @param html - 渲染后的 HTML
- * @param vaultPath - vault 根目录绝对路径
- * @param filePath - 当前文件的相对路径
- */
-const resolveImagePaths = (html: string, vaultPath: string, filePath: string): string => {
-    if (!vaultPath || !filePath) {
-        console.log('resolveImagePaths: 跳过 - vaultPath 或 filePath 为空')
-        return html
-    }
-
-    // 获取当前文件所在目录的绝对路径
-    const fileDir = filePath.includes('/')
-        ? filePath.substring(0, filePath.lastIndexOf('/'))
-        : ''
-    const basePath = fileDir ? `${vaultPath}/${fileDir}` : vaultPath
-
-    console.log('resolveImagePaths 调试:')
-    console.log('  - vaultPath:', vaultPath)
-    console.log('  - filePath:', filePath)
-    console.log('  - fileDir:', fileDir)
-    console.log('  - basePath:', basePath)
-
-    // 替换 img 标签中的相对路径 src
-    // 匹配 <img src="相对路径" 形式
-    return html.replace(
-        /<img\s+([^>]*)src="([^"]+)"([^>]*)>/gi,
-        (_match, before, src, after) => {
-            console.log('  - 找到图片:', src)
-            // 跳过已经是绝对路径或 URL 的情况
-            if (src.startsWith('http://') || src.startsWith('https://') ||
-                src.startsWith('file://') || src.startsWith('local-file://') || src.startsWith('data:')) {
-                console.log('    - 跳过（已是绝对路径）')
-                return _match
-            }
-            // 将相对路径转换为 local-file:// URL（使用 Electron 注册的自定义协议）
-            const absolutePath = `${basePath}/${src}`.replace(/\/+/g, '/')
-            const fileUrl = `local-file://${absolutePath}`
-            console.log('    - 转换为:', fileUrl)
-            return `<img ${before}src="${fileUrl}"${after}>`
-        }
-    )
 }
 
 export const Editor: React.FC<EditorProps> = ({
@@ -312,12 +360,7 @@ export const Editor: React.FC<EditorProps> = ({
     // 预览 HTML
     const previewHtml = useMemo(() => {
         if (!showPreview || !isMarkdown) return ''
-        let html = renderMarkdown(content)
-        // 将相对路径图片转换为 file:// URL 以便在预览中显示
-        if (vaultPath && filePath) {
-            html = resolveImagePaths(html, vaultPath, filePath)
-        }
-        return html
+        return renderMarkdown(content, vaultPath, filePath)
     }, [content, showPreview, isMarkdown, vaultPath, filePath])
 
     useEffect(() => {

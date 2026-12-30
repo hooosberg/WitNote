@@ -4,8 +4,9 @@
  */
 
 import { app, BrowserWindow, ipcMain, dialog, shell, Menu, protocol, net } from 'electron'
-import { join, basename, extname, relative, dirname } from 'path'
-import { promises as fs, existsSync, mkdirSync, readFileSync } from 'fs'
+import { join, basename, extname, relative, dirname, resolve, sep } from 'path'
+import { promises as fs, existsSync, mkdirSync, readFileSync, realpathSync } from 'fs'
+import { pathToFileURL } from 'url'
 import Store from 'electron-store'
 import * as chokidar from 'chokidar'
 import { spawn } from 'child_process'
@@ -704,6 +705,137 @@ function ensureZenNoteDir(vaultPath: string): void {
 }
 
 
+// ============ 安全路径与输入校验 ============
+
+const ALLOWED_LOCAL_IMAGE_EXTENSIONS = new Set([
+    '.jpg', '.jpeg', '.png', '.gif', '.webp', '.svg', '.bmp', '.ico', '.avif'
+])
+
+function isPathWithin(root: string, candidate: string, allowRoot = false): boolean {
+    const norm = (p: string) => (process.platform === 'win32' ? p.toLowerCase() : p)
+    const r = norm(resolve(root))
+    const c = norm(resolve(candidate))
+    if (allowRoot && c === r) return true
+    const prefix = r.endsWith(sep) ? r : r + sep
+    return c.startsWith(prefix)
+}
+
+function getRealPathOrResolved(targetPath: string): string {
+    try {
+        return realpathSync(targetPath)
+    } catch {
+        return resolve(targetPath)
+    }
+}
+
+function assertNoSymlinkEscape(vaultRealRoot: string, candidatePath: string, allowRoot = false): void {
+    const resolvedCandidate = resolve(candidatePath)
+    let probe = resolvedCandidate
+    while (!existsSync(probe)) {
+        const parent = dirname(probe)
+        if (parent === probe) break
+        probe = parent
+    }
+    if (existsSync(probe)) {
+        const realProbe = realpathSync(probe)
+        const allowProbeRoot = allowRoot || probe === resolve(vaultRealRoot)
+        if (!isPathWithin(vaultRealRoot, realProbe, allowProbeRoot)) {
+            throw new Error('拒绝访问 Vault 目录之外的符号链接路径')
+        }
+    }
+}
+
+function resolveVaultPath(vaultPath: string, targetPath: string, options?: { allowRoot?: boolean }): string {
+    const allowRoot = options?.allowRoot === true
+    if (typeof targetPath !== 'string') {
+        throw new Error('无效的路径参数')
+    }
+    if (targetPath.includes('\0')) {
+        throw new Error('路径包含非法空字节')
+    }
+    if (!allowRoot && targetPath.trim() === '') {
+        throw new Error('路径不能为空')
+    }
+
+    const vaultRoot = resolve(vaultPath)
+    const vaultRealRoot = getRealPathOrResolved(vaultRoot)
+    const candidate = resolve(vaultRoot, targetPath)
+
+    if (!isPathWithin(vaultRoot, candidate, allowRoot)) {
+        throw new Error('拒绝访问 Vault 目录之外的路径')
+    }
+    assertNoSymlinkEscape(vaultRealRoot, candidate, allowRoot)
+    return candidate
+}
+
+function resolveLocalImageUrl(vaultPath: string | null | undefined, rawRequestUrl: string): { status: 200; fileUrl: string } | { status: 403 | 404 } {
+    if (!vaultPath || typeof rawRequestUrl !== 'string') {
+        return { status: 403 }
+    }
+    if (!rawRequestUrl.startsWith('local-file://')) {
+        return { status: 403 }
+    }
+
+    // 去除协议前缀、查询参数与锚点
+    let pathPart = rawRequestUrl.slice('local-file://'.length).split(/[?#]/, 1)[0]
+    try {
+        pathPart = decodeURIComponent(pathPart)
+    } catch {
+        return { status: 403 }
+    }
+    if (!pathPart || pathPart.includes('\0')) {
+        return { status: 403 }
+    }
+
+    // Windows 下兼容 local-file:///C:/... 与 local-file://C:/...
+    if (process.platform === 'win32') {
+        pathPart = pathPart.replace(/^\/+([A-Za-z]:[\\/])/, '$1')
+    }
+
+    const vaultRealRoot = getRealPathOrResolved(vaultPath)
+    const candidate = resolve(pathPart)
+    if (!isPathWithin(resolve(vaultPath), candidate, false)) {
+        return { status: 403 }
+    }
+    if (!existsSync(candidate)) {
+        return { status: 404 }
+    }
+
+    let realCandidate: string
+    try {
+        realCandidate = realpathSync(candidate)
+    } catch {
+        return { status: 404 }
+    }
+    if (!isPathWithin(vaultRealRoot, realCandidate, false)) {
+        return { status: 403 }
+    }
+
+    const ext = extname(realCandidate).toLowerCase()
+    if (!ALLOWED_LOCAL_IMAGE_EXTENSIONS.has(ext)) {
+        return { status: 403 }
+    }
+
+    return { status: 200, fileUrl: pathToFileURL(realCandidate).toString() }
+}
+
+function escapeHtml(value: string): string {
+    return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+}
+
+function isSafeOllamaModelName(modelName: string): boolean {
+    return typeof modelName === 'string' &&
+        modelName.length > 0 &&
+        modelName.length <= 128 &&
+        !modelName.startsWith('-') &&
+        /^[a-zA-Z0-9._:/-]+$/.test(modelName)
+}
+
 // ============ IPC 处理器 ============
 
 function setupIpcHandlers() {
@@ -755,10 +887,19 @@ function setupIpcHandlers() {
         return vaultPath
     })
 
-    // 设置 Vault 路径
+    // 设置 Vault 路径（安全加固：禁止渲染进程随意重定向 Vault 到任意系统目录）
     ipcMain.handle('fs:setVaultPath', (_event, path: string) => {
-        store.set('vaultPath', path)
-        ensureZenNoteDir(path)
+        const currentVault = store.get('vaultPath')
+        if (!currentVault || typeof path !== 'string') {
+            console.warn('⚠️ 拒绝通过 IPC 直接设置未授权的 Vault 路径')
+            return false
+        }
+        const currentReal = getRealPathOrResolved(currentVault)
+        const requestedReal = getRealPathOrResolved(path)
+        if (!isPathWithin(currentReal, requestedReal, true) || resolve(currentReal) !== resolve(requestedReal)) {
+            console.warn('⚠️ 拒绝通过 IPC 切换 Vault 到未授权目录:', path)
+            return false
+        }
         return true
     })
 
@@ -804,8 +945,13 @@ function setupIpcHandlers() {
 
     // 读取目录树
     ipcMain.handle('fs:readDirectory', async (_event, path?: string) => {
-        const vaultPath = path || store.get('vaultPath')
-        if (!vaultPath) return []
+        const configuredVault = store.get('vaultPath')
+        if (!configuredVault) return []
+        if (path && !isPathWithin(getRealPathOrResolved(configuredVault), getRealPathOrResolved(path), true)) {
+            console.warn('⚠️ 拒绝读取 Vault 之外的目录:', path)
+            return []
+        }
+        const vaultPath = path || configuredVault
 
         try {
             return await readDirectoryTree(vaultPath, vaultPath)
@@ -820,7 +966,7 @@ function setupIpcHandlers() {
         const vaultPath = store.get('vaultPath')
         if (!vaultPath) throw new Error('未设置 Vault 路径')
 
-        const fullPath = join(vaultPath, relativePath)
+        const fullPath = resolveVaultPath(vaultPath, relativePath)
         return await fs.readFile(fullPath, 'utf-8')
     })
 
@@ -829,7 +975,7 @@ function setupIpcHandlers() {
         const vaultPath = store.get('vaultPath')
         if (!vaultPath) throw new Error('未设置 Vault 路径')
 
-        const fullPath = join(vaultPath, relativePath)
+        const fullPath = resolveVaultPath(vaultPath, relativePath)
 
         // 确保父目录存在（解决 .zennote 等子目录写入问题）
         const parentDir = dirname(fullPath)
@@ -846,7 +992,7 @@ function setupIpcHandlers() {
         const vaultPath = store.get('vaultPath')
         if (!vaultPath) throw new Error('未设置 Vault 路径')
 
-        const fullPath = join(vaultPath, relativePath)
+        const fullPath = resolveVaultPath(vaultPath, relativePath)
         await fs.writeFile(fullPath, '', 'utf-8')
         return true
     })
@@ -856,7 +1002,7 @@ function setupIpcHandlers() {
         const vaultPath = store.get('vaultPath')
         if (!vaultPath) throw new Error('未设置 Vault 路径')
 
-        const fullPath = join(vaultPath, relativePath)
+        const fullPath = resolveVaultPath(vaultPath, relativePath)
         await fs.mkdir(fullPath, { recursive: true })
         return true
     })
@@ -866,7 +1012,7 @@ function setupIpcHandlers() {
         const vaultPath = store.get('vaultPath')
         if (!vaultPath) throw new Error('未设置 Vault 路径')
 
-        const fullPath = join(vaultPath, relativePath)
+        const fullPath = resolveVaultPath(vaultPath, relativePath, { allowRoot: false })
 
         // 使用 shell.trashItem 移动到系统回收站（macOS 废纸篓）
         // 这比永久删除更安全，用户可以从回收站中找回文件
@@ -891,20 +1037,21 @@ function setupIpcHandlers() {
         const vaultPath = store.get('vaultPath')
         if (!vaultPath) throw new Error('未设置 Vault 路径')
 
-        const fullOldPath = join(vaultPath, oldPath)
-        const fullNewPath = join(vaultPath, newPath)
+        const fullOldPath = resolveVaultPath(vaultPath, oldPath, { allowRoot: false })
+        const fullNewPath = resolveVaultPath(vaultPath, newPath, { allowRoot: false })
         await fs.rename(fullOldPath, fullNewPath)
         return true
     })
 
-    // 读取文件 Buffer (用于 DOCX 预览)
+    // 读取文件 Buffer (用于 DOCX/PDF/图片 预览)
     ipcMain.handle('fs:readFileBuffer', async (_event, relativePath: string) => {
         const vaultPath = store.get('vaultPath')
         if (!vaultPath) throw new Error('未设置 Vault 路径')
 
-        const fullPath = join(vaultPath, relativePath)
+        const fullPath = resolveVaultPath(vaultPath, relativePath)
         const buffer = await fs.readFile(fullPath)
-        return buffer.buffer // 返回 ArrayBuffer
+        // 返回精确切片，避免暴露 Node Buffer 共享内存池中的相邻字节
+        return buffer.buffer.slice(buffer.byteOffset, buffer.byteOffset + buffer.byteLength)
     })
 
     // ============ 外部文件打开支持 ============
@@ -951,10 +1098,18 @@ function setupIpcHandlers() {
             return relative(vaultPath, externalPath)
         }
 
-        // 确定目标目录
-        const destDir = targetDir ? join(vaultPath, targetDir) : vaultPath
+        // 确定目标目录（限制在 Vault 内）
+        const destDir = targetDir
+            ? resolveVaultPath(vaultPath, targetDir, { allowRoot: true })
+            : resolve(vaultPath)
         if (!existsSync(destDir)) {
             mkdirSync(destDir, { recursive: true })
+        }
+
+        // 确保源文件为常规文件
+        const sourceStat = await fs.stat(externalPath)
+        if (!sourceStat.isFile()) {
+            throw new Error('仅支持导入常规文件')
         }
 
         // 读取源文件用于去重检查
@@ -964,8 +1119,8 @@ function setupIpcHandlers() {
 
         // 检查目标目录中是否已存在相同文件
         const baseNameWithoutExt = basename(fileName, ext)
-        let destFileName = fileName
-        let destPath = join(destDir, destFileName)
+        let destFileName = basename(fileName)
+        let destPath = resolveVaultPath(vaultPath, relative(vaultPath, join(destDir, destFileName)))
 
         // 如果文件名已存在，检查内容是否相同
         if (existsSync(destPath)) {
@@ -1005,23 +1160,30 @@ function setupIpcHandlers() {
         const vaultPath = store.get('vaultPath')
         if (!vaultPath) throw new Error('未设置 Vault 路径')
 
-        // 确保图片目录存在
-        const imageDir = join(vaultPath, relativeDirPath, '.images')
+        // 确保图片目录存在（限制在 Vault 内）
+        const safeParentDir = resolveVaultPath(vaultPath, relativeDirPath || '', { allowRoot: true })
+        const imageDir = join(safeParentDir, '.images')
+        assertNoSymlinkEscape(getRealPathOrResolved(vaultPath), imageDir, false)
         if (!existsSync(imageDir)) {
             mkdirSync(imageDir, { recursive: true })
         }
 
-        // 解析 Base64 数据
-        const matches = base64Data.match(/^data:image\/(\w+);base64,(.+)$/)
+        // 解析 Base64 数据并限定安全图片扩展名
+        const matches = base64Data.match(/^data:image\/(png|jpeg|jpg|gif|webp|svg\+xml);base64,(.+)$/)
         if (!matches) throw new Error('无效的图片数据')
 
-        const ext = matches[1] === 'jpeg' ? 'jpg' : matches[1]
+        const rawSubtype = matches[1]
+        const ext = rawSubtype === 'jpeg' ? 'jpg' : rawSubtype === 'svg+xml' ? 'svg' : rawSubtype
         const buffer = Buffer.from(matches[2], 'base64')
 
-        // 生成文件名
+        // 生成安全文件名（防止路径穿越）
         const timestamp = Date.now()
-        const imageName = fileName || `image_${timestamp}.${ext}`
-        const imagePath = join(imageDir, imageName)
+        const rawImageName = fileName ? basename(fileName) : `image_${timestamp}.${ext}`
+        const imageName = rawImageName.replace(/[<>:"/\\|?*\x00-\x1f]/g, '_')
+        if (!imageName || !ALLOWED_LOCAL_IMAGE_EXTENSIONS.has(extname(imageName).toLowerCase())) {
+            throw new Error('不支持的图片文件名或扩展名')
+        }
+        const imagePath = resolveVaultPath(vaultPath, relative(vaultPath, join(imageDir, imageName)))
 
         // 写入文件
         await fs.writeFile(imagePath, buffer)
@@ -1077,9 +1239,10 @@ function setupIpcHandlers() {
         }
 
         console.log('  - 图片在 Vault 外，复制到 .images 目录')
-        // 图片在 vault 外，需要复制到 .images 目录
-        // 确保图片目录存在
-        const imageDir = join(vaultPath, relativeDirPath, '.images')
+        // 图片在 vault 外，需要复制到 .images 目录（限制在 Vault 内）
+        const safeParentDir = resolveVaultPath(vaultPath, relativeDirPath || '', { allowRoot: true })
+        const imageDir = join(safeParentDir, '.images')
+        assertNoSymlinkEscape(getRealPathOrResolved(vaultPath), imageDir, false)
         console.log('  - 目标目录:', imageDir)
 
         if (!existsSync(imageDir)) {
@@ -1143,12 +1306,24 @@ function setupIpcHandlers() {
         const vaultPath = store.get('vaultPath')
         if (!vaultPath) throw new Error('未设置 Vault 路径')
 
+        let parsedUrl: URL
+        try {
+            parsedUrl = new URL(imageUrl)
+        } catch {
+            throw new Error('无效的图片 URL')
+        }
+        if (parsedUrl.protocol !== 'http:' && parsedUrl.protocol !== 'https:') {
+            throw new Error('仅支持下载 http/https 图片链接')
+        }
+
+        const safeParentDir = resolveVaultPath(vaultPath, relativeDirPath || '', { allowRoot: true })
+
         console.log('📥 下载网络图片:', imageUrl)
         console.log('  - 目标目录:', relativeDirPath)
 
         try {
             // 使用 Electron 的 net 模块下载图片
-            const response = await net.fetch(imageUrl)
+            const response = await net.fetch(parsedUrl.toString())
             if (!response.ok) {
                 throw new Error(`下载失败: HTTP ${response.status}`)
             }
@@ -1175,7 +1350,8 @@ function setupIpcHandlers() {
             }
 
             // 确保图片目录存在
-            const imageDir = join(vaultPath, relativeDirPath, '.images')
+            const imageDir = join(safeParentDir, '.images')
+            assertNoSymlinkEscape(getRealPathOrResolved(vaultPath), imageDir, false)
             if (!existsSync(imageDir)) {
                 mkdirSync(imageDir, { recursive: true })
             }
@@ -1224,14 +1400,18 @@ function setupIpcHandlers() {
         const vaultPath = store.get('vaultPath')
         if (!vaultPath) return false
 
+        // 验证路径位于 Vault 内
+        const safeImagePath = resolveVaultPath(vaultPath, imageRelativePath, { allowRoot: false })
+
         // 从 .images/xxx.jpg 提取图片文件名
-        const imageName = basename(imageRelativePath)
+        const imageName = basename(safeImagePath)
 
         // 获取图片所在目录的父目录（即笔记所在目录）
-        // imageRelativePath 格式如: "Diary/.images/photo.jpg" 或 ".images/photo.jpg"
-        const imageDir = dirname(imageRelativePath)  // "Diary/.images" 或 ".images"
-        const searchDir = dirname(imageDir)          // "Diary" 或 "."
-        const searchPath = searchDir === '.' ? vaultPath : join(vaultPath, searchDir)
+        const imageDir = dirname(safeImagePath)
+        const searchPath = dirname(imageDir)
+        if (!isPathWithin(getRealPathOrResolved(vaultPath), getRealPathOrResolved(searchPath), true)) {
+            return false
+        }
 
         console.log(`🔍 检查图片引用: ${imageName}`)
         console.log(`  - 搜索目录: ${searchPath}`)
@@ -1271,7 +1451,18 @@ function setupIpcHandlers() {
         const vaultPath = store.get('vaultPath')
         if (!vaultPath) return false
 
-        const imagePath = join(vaultPath, imageRelativePath)
+        let imagePath: string
+        try {
+            imagePath = resolveVaultPath(vaultPath, imageRelativePath, { allowRoot: false })
+        } catch {
+            console.warn('⚠️ 拒绝删除 Vault 之外的图片路径:', imageRelativePath)
+            return false
+        }
+
+        if (basename(dirname(imagePath)) !== '.images') {
+            console.warn('⚠️ 拒绝删除非 .images 目录中的文件:', imageRelativePath)
+            return false
+        }
 
         if (existsSync(imagePath)) {
             try {
@@ -1354,26 +1545,44 @@ function setupIpcHandlers() {
         title: string
     }): Promise<{ success: boolean, error?: string }> => {
         const { htmlContent, outputPath, title } = args
+        const vaultPath = store.get('vaultPath')
+        if (!vaultPath) {
+            return { success: false, error: '未设置 Vault 路径' }
+        }
 
-        // 创建隐藏窗口用于渲染
+        let fullOutputPath: string
+        try {
+            fullOutputPath = resolveVaultPath(vaultPath, outputPath, { allowRoot: false })
+        } catch (err) {
+            return { success: false, error: err instanceof Error ? err.message : '无效的输出路径' }
+        }
+
+        // 创建隐藏窗口用于渲染（禁用 JS、沙盒隔离、禁止导航/弹窗）
         const printWindow = new BrowserWindow({
             width: 800,
             height: 600,
             show: false, // 隐藏窗口
             webPreferences: {
                 nodeIntegration: false,
-                contextIsolation: true
+                contextIsolation: true,
+                sandbox: true,
+                javascript: false
             }
+        })
+        printWindow.webContents.setWindowOpenHandler(() => ({ action: 'deny' }))
+        printWindow.webContents.on('will-navigate', (event) => {
+            event.preventDefault()
         })
 
         try {
+            const safeTitle = escapeHtml(title || 'Document')
             // 构建完整 HTML 文档（包含样式）
             const fullHtml = `
 <!DOCTYPE html>
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>${title}</title>
+    <title>${safeTitle}</title>
     <style>
         /* PDF 导出样式 */
         body {
@@ -1493,12 +1702,6 @@ function setupIpcHandlers() {
                 }
             })
 
-            // 获取完整输出路径
-            const vaultPath = store.get('vaultPath')
-            if (!vaultPath) throw new Error('未设置 Vault 路径')
-
-            const fullOutputPath = join(vaultPath, outputPath)
-
             // 确保父目录存在
             const parentDir = dirname(fullOutputPath)
             if (!existsSync(parentDir)) {
@@ -1525,8 +1728,13 @@ function setupIpcHandlers() {
 
     // 启动文件监听
     ipcMain.handle('fs:watch', (_event, path?: string) => {
-        const vaultPath = path || store.get('vaultPath')
-        if (!vaultPath) return false
+        const configuredVault = store.get('vaultPath')
+        if (!configuredVault) return false
+        if (path && !isPathWithin(getRealPathOrResolved(configuredVault), getRealPathOrResolved(path), true)) {
+            console.warn('⚠️ 拒绝监听 Vault 之外的目录:', path)
+            return false
+        }
+        const vaultPath = path || configuredVault
 
         // 关闭旧的监听器
         if (watcher) {
@@ -1814,6 +2022,9 @@ function setupIpcHandlers() {
 
         // 下载模型
         ipcMain.handle('ollama:pullModel', async (_event, modelName: string) => {
+            if (!isSafeOllamaModelName(modelName)) {
+                return Promise.reject(new Error('无效的模型名称'))
+            }
             return new Promise((resolve, reject) => {
                 const pullProcess = spawn('ollama', ['pull', modelName], { env: ollamaEnv })
 
@@ -1894,6 +2105,9 @@ function setupIpcHandlers() {
 
         // 删除模型
         ipcMain.handle('ollama:deleteModel', async (_event, modelName: string) => {
+            if (!isSafeOllamaModelName(modelName)) {
+                return Promise.reject(new Error('无效的模型名称'))
+            }
             return new Promise((resolve, reject) => {
                 const deleteProcess = spawn('ollama', ['rm', modelName], { env: ollamaEnv })
                 deleteProcess.on('close', (code: number) => {
@@ -2180,6 +2394,12 @@ function createWindow() {
                 event.preventDefault()
                 shell.openExternal(url)
             }
+            return
+        }
+        // 阻止任何意外的非应用本地导航（如 javascript:/data:/其他 file://）
+        const expectedIndexUrl = pathToFileURL(join(app.getAppPath(), 'dist', 'index.html')).toString()
+        if (!url.startsWith(expectedIndexUrl)) {
+            event.preventDefault()
         }
     })
 
@@ -2244,14 +2464,17 @@ if (!gotTheLock) {
     })
 
     app.whenReady().then(async () => {
-        // 注册自定义协议 local-file:// 用于加载本地图片
+        // 注册自定义协议 local-file:// 用于加载 Vault 内本地图片
         protocol.handle('local-file', (request) => {
-            // 将 local-file:// URL 转换为 file:// URL
-            const url = request.url.replace('local-file://', 'file://')
-            console.log('🖼️ 加载本地图片:', url)
-            return net.fetch(url)
+            const vaultPath = store.get('vaultPath')
+            const resolved = resolveLocalImageUrl(vaultPath, request.url)
+            if (resolved.status !== 200) {
+                console.warn(`⚠️ 拒绝加载 local-file 资源 (${resolved.status}):`, request.url)
+                return new Response(resolved.status === 404 ? 'Not Found' : 'Forbidden', { status: resolved.status })
+            }
+            return net.fetch(resolved.fileUrl)
         })
-        console.log('✅ 注册 local-file:// 协议')
+        console.log('✅ 注册 local-file:// 协议 (已启用 Vault 边界与扩展名校验)')
 
         // 检测系统语言并加载菜单翻译
         const systemLang = detectSystemLanguage()
