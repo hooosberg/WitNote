@@ -166,6 +166,7 @@ WitNote v2.1+ 基于 **Swift & SwiftUI 原生架构** 适配全套 Apple 设备�
 | **[Tedcub](https://tedcub.hooosberg.com/zh?utm_source=witnote&utm_medium=readme)** | macOS · Windows *（MIT 开源）* | 本地优先 AI 桌面聊天工作台，内置免费模型路由、多智能体群聊与 SOP.md |
 | **[轻声说 NeedleVox](https://needlevox.hooosberg.com/zh?utm_source=witnote&utm_medium=readme)** | macOS *（30 天免费试用）* | ~3.2 MB 原生离线语音输入法，专为 Vibe Coding 打造，自动去口语废话 |
 | **[恰录 LeanTake](https://leantake.hooosberg.com/zh?utm_source=witnote&utm_medium=readme)** | macOS *（核心免费 + 买断）* | 录完即完成的原生 Mac 录屏，支持暂停、画笔圈点与放大镜，免导出 |
+| **[途影 TrekReel](https://trekreel.hooosberg.com/zh?utm_source=witnote&utm_medium=readme)** | macOS · Windows *（核心免费 + 买断）* | 本地优先 3D 地图工作室，一键生成四色 `.3mf`/`.stl` 打印地形、艺术海报与 4K 轨迹视频 |
 | **[AgentLimb](https://agentlimb.com/?utm_source=witnote&utm_medium=readme)** | Chrome · Win / macOS / Linux | 本地 MCP 浏览器控制扩展，让任意 AI 智能体直接操作已登录网页 |
 | **[SOP.md](https://github.com/hooosberg/SOP.md)** | 开放协议 *（MIT 开源）* | 面向 AI 智能体的纯文本工作流契约与避坑记忆协议 |
 | **[Tedcub Robot](https://github.com/hooosberg/tedcub-robot)** | 开源项目 *（Apache-2.0）* | 基于 MuJoCo 真物理仿真与 SOP.md 记忆的具身智能体工作台 |

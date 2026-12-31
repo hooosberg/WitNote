@@ -186,6 +186,7 @@ If you enjoy local-first, low-bloat software, explore our other recent standalon
 | **[Tedcub](https://tedcub.hooosberg.com/?utm_source=witnote&utm_medium=readme)** | macOS · Windows *(MIT)* | Local-first AI desktop chat OS with built-in free model routing, multi-agent rooms, and SOP.md |
 | **[NeedleVox](https://needlevox.hooosberg.com/?utm_source=witnote&utm_medium=readme)** | macOS *(30-day free trial)* | ~3.2 MB native offline voice dictation built for Vibe Coding and clean filler-free text |
 | **[LeanTake](https://leantake.hooosberg.com/?utm_source=witnote&utm_medium=readme)** | macOS *(Free core + Pro)* | Zero-export native screen recorder with pause, annotations, and magnifier for tutorials |
+| **[TrekReel](https://trekreel.hooosberg.com/?utm_source=witnote&utm_medium=readme)** | macOS · Windows *(Free core + Pro)* | Local-first 3D map studio for 4-color `.3mf`/`.stl` printable terrain, posters, and 4K flyovers |
 | **[AgentLimb](https://agentlimb.com/?utm_source=witnote&utm_medium=readme)** | Chrome · Windows / macOS / Linux | Local MCP browser-control extension giving any AI agent hands in your logged-in browser |
 | **[SOP.md](https://github.com/hooosberg/SOP.md)** | Open Spec *(MIT)* | Plain-text workflow contract and time-decayed memory protocol for AI agents |
 | **[Tedcub Robot](https://github.com/hooosberg/tedcub-robot)** | Open Source *(Apache-2.0)* | Physics-verified MuJoCo embodied agent workbench powered by SOP.md |
