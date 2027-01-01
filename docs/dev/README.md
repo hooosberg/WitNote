@@ -8,7 +8,7 @@
 
 | 周期编号 / 文件夹 | 周期版本 | 核心任务 | 状态 | 完结日期 |
 | :--- | :--- | :--- | :--- | :--- |
-| [`2027-01-01-v2.0.3-security-hardening/`](./2027-01-01-v2.0.3-security-hardening/) | **v2.0.3** | 1. 修复悬空与多跳符号链接绕过（`GHSA-36jq-m986-89pq`）<br>2. 补齐 `.zennote` / `chat:*` / `vault:*` IPC 符号链接校验<br>3. 三端重新打包、macOS 双重公证与 Ubuntu Linux 实盘 PoC 验证 | ✅ **已完结** | 2027-01-01 |
+| [`2027-01-01-v2.0.3-security-hardening/`](./2027-01-01-v2.0.3-security-hardening/) | **v2.0.3** | 1. 强化 Vault 路径与符号链接边界校验<br>2. 加固内部工作区状态访问保护<br>3. 三端重新打包、macOS 双重公证与 Ubuntu Linux 实盘回归验证<br>4. 正式发布 `v2.0.3`（6 资产） | ✅ **已发布** | 2027-01-02 |
 | [`2026-12-31-v2.0.2-security-hardening/`](./2026-12-31-v2.0.2-security-hardening/) | **v2.0.2** | 1. Vault 路径/符号链接逃逸隔离与 `local-file://` 白名单<br>2. DOCX/PDF/KaTeX 净化与图片路径解析前置 DOMPurify<br>3. `printWindow` 沙盒化、`will-navigate` 护栏、Ollama 校验<br>4. macOS 双重公证 + Win/Linux 5 件套发布与线上验收 | ✅ **已完结** | 2026-12-31 |
 | [`2026-08-24-v2.0.1-build1/`](./2026-08-24-v2.0.1-build1/) | **v2.0.1 (Build 1)** | 1. 本地开源/闭源架构完全分离<br>2. Markdown XSS 高危漏洞彻底修复<br>3. 官网 URL 迁移与 15 个 Issues 全部清零<br>4. LaTeX 多行公式重构与外链默认浏览器打开<br>5. 精简 WebLLM，Windows/Linux 双架构发布 | ✅ **已完结** | 2026-08-24 |
 
