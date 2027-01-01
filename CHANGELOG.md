@@ -4,11 +4,20 @@
 
 ---
 
-## 📌 当前版本: v2.0.2（开源 Electron 版）
+## 📌 当前版本: v2.0.3（开源 Electron 版）
 
-**最后更新**: 2026-12-31
+**最后更新**: 2027-01-01
 
 > 说明：本仓库仅维护 **开源 Electron 版（`v2.0.x`）**；Mac App Store / iOS 原生 Swift 版为独立工程与独立版本号线。
+
+---
+
+## 🛡️ v2.0.3 安全加固发布 (2027-01-01)
+
+- **修复范围**：`GHSA-36jq-m986-89pq`（悬空与多跳符号链接越界写、未校验内部 `.zennote` IPC 路径）· [安全修复详单](docs/dev/2027-01-01-v2.0.3-security-hardening/SECURITY.md)
+- 🔒 **逐级 `lstatSync` + 递归链路校验**：重写 `assertNoSymlinkEscape`，从 `vaultRealRoot` 逐级检查所有路径组件并递归解析符号链接目标（含尚不存在的悬空 symlink 与多跳中间 symlink），同时增加循环引用检测（上限 16 层）并保留 macOS `/var` → `/private/var` 系统前缀兼容。
+- 🛡️ **补齐内部状态路径护栏**：新增 `assertNotSymlink` 保护 `.zennote` / `chats` / `settings` 及状态文件，覆盖 `ensureZenNoteDir`、`chat:load`、`chat:save`、`chat:deleteAll`（删除前逐项确认非 symlink 且为普通文件）、`vault:syncSettings`、`vault:loadSettings`、`vault:saveEngineConfig` 与 `vault:loadEngineConfig`。
+- 📦 **三端分发与验证**：重新打包 macOS `arm64` DMG（Developer ID 签名与双重 Apple 公证）、Windows `x64`/`arm64` 安装包、Linux `x86_64` AppImage / `amd64` deb 及 `SHA256SUMS.txt`，并在真实 Ubuntu Linux 节点完成 `amd64.deb` PoC 复测拦截。
 
 ---
 

@@ -5,7 +5,7 @@
 
 import { app, BrowserWindow, ipcMain, dialog, shell, Menu, protocol, net } from 'electron'
 import { join, basename, extname, relative, dirname, resolve, sep } from 'path'
-import { promises as fs, existsSync, mkdirSync, readFileSync, realpathSync } from 'fs'
+import { promises as fs, existsSync, lstatSync, mkdirSync, readFileSync, readlinkSync, realpathSync } from 'fs'
 import { pathToFileURL } from 'url'
 import Store from 'electron-store'
 import * as chokidar from 'chokidar'
@@ -686,21 +686,34 @@ async function readDirectoryTree(dirPath: string, rootPath: string): Promise<Fil
 }
 
 /**
- * 确保 .zennote 目录存在
+ * 校验目标路径是否是符号链接（含悬空符号链接），用于保护内部状态文件/目录
+ */
+function assertNotSymlink(targetPath: string, label = '路径'): void {
+    try {
+        if (lstatSync(targetPath).isSymbolicLink()) {
+            throw new Error(`拒绝访问符号链接${label}`)
+        }
+    } catch (err: any) {
+        if (err && err.code === 'ENOENT') return
+        throw err
+    }
+}
+
+/**
+ * 确保 .zennote 目录存在，并拒绝其为越界或符号链接目录
  */
 function ensureZenNoteDir(vaultPath: string): void {
-    const zennotePath = join(vaultPath, '.zennote')
+    const vaultRealRoot = getRealPathOrResolved(resolve(vaultPath))
+    const zennotePath = join(vaultRealRoot, '.zennote')
     const chatsPath = join(zennotePath, 'chats')
     const settingsPath = join(zennotePath, 'settings')
 
-    if (!existsSync(zennotePath)) {
-        mkdirSync(zennotePath, { recursive: true })
-    }
-    if (!existsSync(chatsPath)) {
-        mkdirSync(chatsPath, { recursive: true })
-    }
-    if (!existsSync(settingsPath)) {
-        mkdirSync(settingsPath, { recursive: true })
+    for (const dir of [zennotePath, chatsPath, settingsPath]) {
+        assertNotSymlink(dir, '内部目录')
+        assertNoSymlinkEscape(vaultRealRoot, dir, false)
+        if (!existsSync(dir)) {
+            mkdirSync(dir, { recursive: true })
+        }
     }
 }
 
@@ -728,19 +741,91 @@ function getRealPathOrResolved(targetPath: string): string {
     }
 }
 
-function assertNoSymlinkEscape(vaultRealRoot: string, candidatePath: string, allowRoot = false): void {
-    const resolvedCandidate = resolve(candidatePath)
-    let probe = resolvedCandidate
-    while (!existsSync(probe)) {
-        const parent = dirname(probe)
-        if (parent === probe) break
-        probe = parent
+function assertNoSymlinkEscape(
+    vaultRealRoot: string,
+    candidatePath: string,
+    allowRoot = false,
+    visitedLinks: Set<string> = new Set(),
+    depth = 0,
+): void {
+    if (depth >= 16) {
+        throw new Error('符号链接嵌套层数过多，拒绝访问')
     }
-    if (existsSync(probe)) {
-        const realProbe = realpathSync(probe)
-        const allowProbeRoot = allowRoot || probe === resolve(vaultRealRoot)
-        if (!isPathWithin(vaultRealRoot, realProbe, allowProbeRoot)) {
-            throw new Error('拒绝访问 Vault 目录之外的符号链接路径')
+    const realRoot = resolve(vaultRealRoot)
+    const resolvedCandidate = resolve(candidatePath)
+
+    // 1) 从 vaultRealRoot 逐级向下检查路径组件（使用 lstatSync 捕获悬空符号链接与多跳中间符号链接）
+    let relFromRoot = ''
+    if (isPathWithin(realRoot, resolvedCandidate, true)) {
+        relFromRoot = resolvedCandidate.slice(realRoot.length).replace(/^[\\/]+/, '')
+    } else {
+        throw new Error('拒绝访问 Vault 目录之外的路径')
+    }
+
+    if (!relFromRoot) {
+        if (!allowRoot) {
+            throw new Error('拒绝直接操作 Vault 根目录')
+        }
+        try {
+            if (lstatSync(realRoot).isSymbolicLink()) {
+                const rawTarget = readlinkSync(realRoot)
+                const nextPath = resolve(dirname(realRoot), rawTarget)
+                if (!isPathWithin(realRoot, nextPath, true)) {
+                    throw new Error('拒绝访问 Vault 目录之外的符号链接路径')
+                }
+            } else {
+                const realCurrent = realpathSync(realRoot)
+                if (!isPathWithin(realRoot, realCurrent, true)) {
+                    throw new Error('拒绝访问 Vault 目录之外的符号链接路径')
+                }
+            }
+        } catch (err: any) {
+            if (err && err.code !== 'ENOENT') throw err
+        }
+        return
+    }
+
+    const parts = relFromRoot.split(/[\\/]+/).filter(Boolean)
+    let cursor = realRoot
+    for (let i = 0; i < parts.length; i++) {
+        cursor = join(cursor, parts[i])
+        const isLast = i === parts.length - 1
+        let st: ReturnType<typeof lstatSync>
+        try {
+            st = lstatSync(cursor)
+        } catch (err: any) {
+            if (err && err.code === 'ENOENT') {
+                // 后续子路径尚不存在，前面的父目录均已通过检查
+                break
+            }
+            throw err
+        }
+
+        if (st.isSymbolicLink()) {
+            // 无论目标是否存在（包括多跳悬空 symlink），都必须解析并递归校验所有中间组件
+            const key = process.platform === 'win32' ? cursor.toLowerCase() : cursor
+            if (visitedLinks.has(key)) {
+                throw new Error('拒绝访问存在循环引用的符号链接路径')
+            }
+            const nextVisited = new Set(visitedLinks)
+            nextVisited.add(key)
+
+            const rawTarget = readlinkSync(cursor)
+            const resolvedTarget = resolve(dirname(cursor), rawTarget)
+            const allowTargetRoot = allowRoot && isLast
+            if (!isPathWithin(realRoot, resolvedTarget, allowTargetRoot)) {
+                throw new Error('拒绝访问 Vault 目录之外的符号链接路径')
+            }
+            const fullNext = isLast
+                ? resolvedTarget
+                : join(resolvedTarget, parts.slice(i + 1).join(sep))
+            assertNoSymlinkEscape(realRoot, fullNext, allowRoot, nextVisited, depth + 1)
+            return
+        } else {
+            const realCursor = realpathSync(cursor)
+            if (!isPathWithin(realRoot, realCursor, true)) {
+                throw new Error('拒绝访问 Vault 目录之外的符号链接路径')
+            }
         }
     }
 }
@@ -764,8 +849,10 @@ function resolveVaultPath(vaultPath: string, targetPath: string, options?: { all
     if (!isPathWithin(vaultRoot, candidate, allowRoot)) {
         throw new Error('拒绝访问 Vault 目录之外的路径')
     }
-    assertNoSymlinkEscape(vaultRealRoot, candidate, allowRoot)
-    return candidate
+    const relFromVault = candidate.slice(vaultRoot.length).replace(/^[\\/]+/, '')
+    const realCandidate = relFromVault ? resolve(vaultRealRoot, relFromVault) : vaultRealRoot
+    assertNoSymlinkEscape(vaultRealRoot, realCandidate, allowRoot)
+    return realCandidate
 }
 
 function resolveLocalImageUrl(vaultPath: string | null | undefined, rawRequestUrl: string): { status: 200; fileUrl: string } | { status: 403 | 404 } {
@@ -1483,10 +1570,10 @@ function setupIpcHandlers() {
         const vaultPath = store.get('vaultPath')
         if (!vaultPath) return []
 
-        const chatKey = Buffer.from(filePath).toString('base64').replace(/[\/+=]/g, '_')
-        const chatPath = join(vaultPath, '.zennote', 'chats', `${chatKey}.json`)
-
         try {
+            const chatKey = Buffer.from(String(filePath ?? '')).toString('base64').replace(/[\/+=]/g, '_')
+            const chatPath = resolveVaultPath(vaultPath, join('.zennote', 'chats', `${chatKey}.json`), { allowRoot: false })
+            assertNotSymlink(chatPath, '聊天记录文件')
             const content = await fs.readFile(chatPath, 'utf-8')
             return JSON.parse(content)
         } catch {
@@ -1499,13 +1586,17 @@ function setupIpcHandlers() {
         const vaultPath = store.get('vaultPath')
         if (!vaultPath) return false
 
-        ensureZenNoteDir(vaultPath)
-
-        const chatKey = Buffer.from(filePath).toString('base64').replace(/[\/+=]/g, '_')
-        const chatPath = join(vaultPath, '.zennote', 'chats', `${chatKey}.json`)
-
-        await fs.writeFile(chatPath, JSON.stringify(messages, null, 2), 'utf-8')
-        return true
+        try {
+            ensureZenNoteDir(vaultPath)
+            const chatKey = Buffer.from(String(filePath ?? '')).toString('base64').replace(/[\/+=]/g, '_')
+            const chatPath = resolveVaultPath(vaultPath, join('.zennote', 'chats', `${chatKey}.json`), { allowRoot: false })
+            assertNotSymlink(chatPath, '聊天记录文件')
+            await fs.writeFile(chatPath, JSON.stringify(messages, null, 2), 'utf-8')
+            return true
+        } catch (error) {
+            console.error('保存聊天记录失败:', error)
+            return false
+        }
     })
 
     // 删除所有聊天记录
@@ -1513,14 +1604,23 @@ function setupIpcHandlers() {
         const vaultPath = store.get('vaultPath')
         if (!vaultPath) return false
 
-        const chatsDir = join(vaultPath, '.zennote', 'chats')
         try {
+            const vaultRealRoot = getRealPathOrResolved(resolve(vaultPath))
+            assertNotSymlink(join(vaultRealRoot, '.zennote'), '内部目录')
+            const chatsDir = resolveVaultPath(vaultPath, join('.zennote', 'chats'), { allowRoot: false })
+            assertNotSymlink(chatsDir, '聊天记录目录')
             if (existsSync(chatsDir)) {
+                const dirStat = lstatSync(chatsDir)
+                if (!dirStat.isDirectory() || dirStat.isSymbolicLink()) {
+                    throw new Error('聊天记录目录非法')
+                }
                 const files = await fs.readdir(chatsDir)
                 for (const file of files) {
-                    if (file.endsWith('.json')) {
-                        await fs.unlink(join(chatsDir, file))
-                    }
+                    if (!file.endsWith('.json')) continue
+                    const target = resolveVaultPath(vaultPath, join('.zennote', 'chats', file), { allowRoot: false })
+                    const st = lstatSync(target)
+                    if (st.isSymbolicLink() || !st.isFile()) continue
+                    await fs.unlink(target)
                 }
                 console.log('🗑️ 已清除所有聊天记录:', files.length, '个文件')
             }
@@ -1847,7 +1947,8 @@ function setupIpcHandlers() {
                 customSystemPrompt,
                 promptTemplates,
             }
-            const settingsPath = join(vaultPath, '.zennote', 'settings', 'app_settings.json')
+            const settingsPath = resolveVaultPath(vaultPath, join('.zennote', 'settings', 'app_settings.json'), { allowRoot: false })
+            assertNotSymlink(settingsPath, '设置文件')
             await fs.writeFile(settingsPath, JSON.stringify(settingsToSync, null, 2), 'utf-8')
             console.log('📝 设置已同步到 Vault')
             return true
@@ -1863,7 +1964,8 @@ function setupIpcHandlers() {
         if (!vaultPath) return null
 
         try {
-            const settingsPath = join(vaultPath, '.zennote', 'settings', 'app_settings.json')
+            const settingsPath = resolveVaultPath(vaultPath, join('.zennote', 'settings', 'app_settings.json'), { allowRoot: false })
+            assertNotSymlink(settingsPath, '设置文件')
             const content = await fs.readFile(settingsPath, 'utf-8')
             const loadedSettings = JSON.parse(content)
             console.log('📖 从 Vault 加载设置')
@@ -1881,7 +1983,8 @@ function setupIpcHandlers() {
 
         try {
             ensureZenNoteDir(vaultPath)
-            const configPath = join(vaultPath, '.zennote', 'engine_config.json')
+            const configPath = resolveVaultPath(vaultPath, join('.zennote', 'engine_config.json'), { allowRoot: false })
+            assertNotSymlink(configPath, '引擎配置文件')
             await fs.writeFile(configPath, JSON.stringify(config, null, 2), 'utf-8')
             console.log('⚙️ 引擎配置已保存到 Vault')
             return true
@@ -1897,7 +2000,8 @@ function setupIpcHandlers() {
         if (!vaultPath) return null
 
         try {
-            const configPath = join(vaultPath, '.zennote', 'engine_config.json')
+            const configPath = resolveVaultPath(vaultPath, join('.zennote', 'engine_config.json'), { allowRoot: false })
+            assertNotSymlink(configPath, '引擎配置文件')
             const content = await fs.readFile(configPath, 'utf-8')
             const config = JSON.parse(content)
             console.log('⚙️ 从 Vault 加载引擎配置')

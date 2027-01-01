@@ -47,7 +47,7 @@
 - **影响面**：`electron/main.ts`、`scripts/check-security.sh`
 - **修复方案**：
   - 新增 `isSafeOllamaModelName()`，在调用本地子进程前严格校验 Ollama 模型名称格式；
-  - 清理 `scripts/check-security.sh` 中残留的硬编码旧口令字面量，并扩充敏感特征规则（增加 `RSA` / `EC` / `OPENSSH` 私钥头、`github_pat_`、`AKIA`）。
+  - 清理 `scripts/check-security.sh` 中残留的硬编码旧口令字面量，并扩充敏感特征规则（增加 `RSA` / `EC` / `OPENSSH` 私钥头、GitHub Fine-grained PAT 与 AWS Access Key ID 前缀特征）。
 
 ---
 
